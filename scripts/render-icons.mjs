@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders every launcher and desktop icon from one drawing of the owl's face.
+// Renders every launcher and desktop icon from one drawing of the nest mark.
 //
 // Run by hand, rarely, like the font script beside it, and in this order:
 //
@@ -25,12 +25,12 @@
 //   node_modules/.cache/nestfolder-icons/desktop-1024.png
 //                                                    what `tauri icon` takes as its input
 //
-// The face is a stroked brow, two stroked eye rings with filled pupils and a
-// filled beak, on a 32-unit grid, the same drawing `OwlMark.tsx` renders. It is
-// strokes and fills together rather than one outlined path, so every consumer
-// here carries the stroke attributes; `marks.test.ts` reads `icon-source.svg`
-// and `favicon.svg` back and asserts they still carry these exact path strings
-// and eye coordinates, so the drawing lives here once and nowhere else.
+// The mark is a stroked folder standing in a filled nest, on a 32-unit grid,
+// the same drawing `NestMark.tsx` renders. The nest is two subpaths filled
+// even-odd, so its woven gap is a hole in every consumer, VectorDrawable
+// included. `marks.test.ts` reads `icon-source.svg` and `favicon.svg` back and
+// asserts they still carry these exact path strings, so the drawing lives here
+// once and nowhere else.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -51,54 +51,41 @@ const res = join(repo, 'app/src-tauri/gen/android/app/src/main/res');
 const cache = join(repo, 'node_modules/.cache/nestfolder-icons');
 mkdirSync(cache, { recursive: true });
 
-/** The owl's face on the 32-unit grid every mark in the app shares. */
-const BROW = 'M5,11 L16,6.5 L27,11';
-const BEAK = 'M14.4,23.2 L17.6,23.2 L16,26.4 Z';
-const EYES = [
-  { cx: 10.5, cy: 17 },
-  { cx: 21.5, cy: 17 },
-];
-const RING_R = 5;
-const PUPIL_R = 2.1;
+/** The nest mark on the 32-unit grid every mark in the app shares. */
+const FOLDER = 'M7.2,16.4 L7.2,8 Q7.2,6.8 8.4,6.8 L12.6,6.8 L14.6,9 L23.6,9 Q24.8,9 24.8,10.2 L24.8,16.4';
+const NEST =
+  'M3.4,16 L28.6,16 C27.8,23.3 22.4,26.2 16,26.2 C9.6,26.2 4.2,23.3 3.4,16 Z M7.4,19 C12.2,20.1 19.8,20.1 24.6,19 C24.3,19.8 24,20.3 23.6,20.7 C19.3,21.6 12.7,21.6 8.4,20.7 C8,20.2 7.7,19.7 7.4,19 Z';
 const STROKE = 2.2;
 
-/** The dark theme's amber accent. It reads on a light wallpaper and a dark one. */
-const AMBER = '#e5a54a';
-/** The dark theme's ground, which is what the face is drawn in. */
-const INK = '#111214';
+/** The dark theme's robin's-egg accent. It reads on a light wallpaper and a dark one. */
+const TILE = '#7fcbd3';
+/** The dark theme's ground, which is what the mark is drawn in. */
+const INK = '#101415';
 
 /**
- * Where the face sits on a 1024 canvas.
+ * Where the mark sits on a 1024 canvas.
  *
  * The launcher is masked. Android crops the 108dp canvas to a circle, a
  * squircle or a rounded square depending on the launcher, and the only region
  * guaranteed on all of them is the central 66dp circle, radius 33 of 54.
  *
- * The binding point is a brow tip, grid (5,11), whose round cap adds half the
- * 2.2 stroke. At scale 22, with the face centre 1.3dp above the icon centre,
- * that tip lands 31.1dp from the centre against the 33dp radius: just under 2dp
- * of margin. Scale 23 left 0.6dp, which is inside but gives a future tweak to
- * the brow no room at all. The face is 532px across here, just over half the
- * tile.
+ * The binding point is the folder's top left corner, grid (7.2,6.8), whose
+ * round join adds half the 2.2 stroke. At scale 20, with the mark centred on
+ * the icon, that corner lands 30.2dp from the centre against the 33dp radius:
+ * nearly 3dp of margin. The rim's two ends, 12.6 units out on the centre line,
+ * sit well inside it. The mark is 504px across here, about half the tile.
  *
- * The lift exists because a beak points down, and a face centred on its
- * bounding box reads as sinking.
- *
- * The desktop icon is not masked, so the face is larger: 653px, roughly two
- * thirds of the tile.
+ * The desktop icon is not masked, so the mark is larger: 680px, two thirds of
+ * the tile.
  */
-const LAUNCHER = { scale: 22, tx: 160, ty: 150 };
+const LAUNCHER = { scale: 20, tx: 192, ty: 192 };
 const DESKTOP = { scale: 27, tx: 80, ty: 80 };
 
-/** The face as SVG, in `colour`, placed by one of the transforms above. */
-function face(colour, placement) {
+/** The mark as SVG, in `colour`, placed by one of the transforms above. */
+function mark(colour, placement) {
   const parts = [
-    `<path d="${BROW}" fill="none" stroke="${colour}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round"/>`,
-    ...EYES.map(
-      e => `<circle cx="${e.cx}" cy="${e.cy}" r="${RING_R}" fill="none" stroke="${colour}" stroke-width="${STROKE}"/>`,
-    ),
-    ...EYES.map(e => `<circle cx="${e.cx}" cy="${e.cy}" r="${PUPIL_R}" fill="${colour}"/>`),
-    `<path d="${BEAK}" fill="${colour}"/>`,
+    `<path d="${FOLDER}" fill="none" stroke="${colour}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round"/>`,
+    `<path d="${NEST}" fill="${colour}" fill-rule="evenodd"/>`,
   ];
   const { scale, tx, ty } = placement;
   return [
@@ -117,26 +104,26 @@ const desktopSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 10
     A rounded square rather than a full-bleed tile, because nothing masks a
     Linux application icon: the shape has to be the shape.
   -->
-  <rect width="1024" height="1024" rx="225" ry="225" fill="${AMBER}"/>
-${face(INK, DESKTOP)}
+  <rect width="1024" height="1024" rx="225" ry="225" fill="${TILE}"/>
+${mark(INK, DESKTOP)}
 </svg>
 `;
 
 const launcherSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <title>Nestfolder</title>
-  <rect width="1024" height="1024" fill="${AMBER}"/>
-${face(INK, LAUNCHER)}
+  <rect width="1024" height="1024" fill="${TILE}"/>
+${mark(INK, LAUNCHER)}
 </svg>
 `;
 
 /** Android 7 draws these as they are, so they carry their own corners. */
 function legacySvg(round) {
   const shape = round
-    ? `<circle cx="512" cy="512" r="512" fill="${AMBER}"/>`
-    : `<rect width="1024" height="1024" rx="200" ry="200" fill="${AMBER}"/>`;
+    ? `<circle cx="512" cy="512" r="512" fill="${TILE}"/>`
+    : `<rect width="1024" height="1024" rx="200" ry="200" fill="${TILE}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   ${shape}
-${face(INK, LAUNCHER)}
+${mark(INK, LAUNCHER)}
 </svg>
 `;
 }
@@ -144,29 +131,18 @@ ${face(INK, LAUNCHER)}
 /**
  * The browser tab, which is the launcher tile drawn at grid size.
  *
- * An amber ground with the face cut out of it rather than amber strokes on
+ * A robin's-egg ground with the mark in ink on it rather than blue strokes on
  * nothing: a tab favicon is 16px on whatever colour the browser chrome is, and
- * a thin amber line on a light toolbar is not there at all. The tile carries
- * its own corners, `rx` 7 of 32, which is the desktop icon's 225 of 1024.
- *
- * Laid out by hand rather than through `face()`, because at this size the
- * shared attributes read better hoisted onto two groups than repeated on every
- * element. The strings are still the same strings, and `marks.test.ts` reads
- * the written file back to check that they are.
+ * a thin pale line on a light toolbar is not there at all. The tile carries its
+ * own corners, `rx` 7 of 32, which is the desktop icon's 225 of 1024.
  */
 const FAVICON_RADIUS = 7;
-const faviconSvg = `<!-- The mark from app/src/icons/OwlMark.tsx on the launcher's amber ground.
+const faviconSvg = `<!-- The mark from app/src/icons/NestMark.tsx on the launcher's robin's-egg ground.
      The paths are the same strings; scripts/render-icons.mjs reads them too. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="${FAVICON_RADIUS}" fill="${AMBER}" />
-  <g fill="none" stroke="${INK}" stroke-width="${STROKE}">
-    <path d="${BROW}" stroke-linecap="round" stroke-linejoin="round" />
-${EYES.map(e => `    <circle cx="${e.cx}" cy="${e.cy}" r="${RING_R}" />`).join('\n')}
-  </g>
-  <g fill="${INK}">
-${EYES.map(e => `    <circle cx="${e.cx}" cy="${e.cy}" r="${PUPIL_R}" />`).join('\n')}
-    <path d="${BEAK}" />
-  </g>
+  <rect width="32" height="32" rx="${FAVICON_RADIUS}" fill="${TILE}" />
+  <path d="${FOLDER}" fill="none" stroke="${INK}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="${NEST}" fill="${INK}" fill-rule="evenodd" />
 </svg>
 `;
 
@@ -180,19 +156,11 @@ ${EYES.map(e => `    <circle cx="${e.cx}" cy="${e.cy}" r="${PUPIL_R}" />`).join(
  */
 const dp = 108 / 1024;
 const fmt = n => String(Math.round(n * 10_000) / 10_000);
-const strokePath = (d, cap) =>
-  `        <path
-            android:pathData="${d}"
-            android:strokeColor="${INK.toUpperCase()}"
-            android:strokeWidth="${STROKE}"${cap ? '\n            android:strokeLineCap="round"\n            android:strokeLineJoin="round"' : ''} />`;
-/** VectorDrawable has no circle element, so a ring is two arcs closed up. */
-const circlePath = (cx, cy, r) =>
-  `M${cx - r},${cy} a${r},${r} 0 1,0 ${r * 2},0 a${r},${r} 0 1,0 ${-r * 2},0 Z`;
 
 const foregroundXml = `<?xml version="1.0" encoding="utf-8"?>
 <!--
-  The owl's face, as the adaptive icon's foreground and its monochrome layer.
-  Generated by scripts/render-icons.mjs from the same drawing OwlMark.tsx and
+  The nest mark, as the adaptive icon's foreground and its monochrome layer.
+  Generated by scripts/render-icons.mjs from the same drawing NestMark.tsx and
   the favicon draw; edit that script rather than this file.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -205,25 +173,25 @@ const foregroundXml = `<?xml version="1.0" encoding="utf-8"?>
         android:scaleY="${fmt(LAUNCHER.scale * dp)}"
         android:translateX="${fmt(LAUNCHER.tx * dp)}"
         android:translateY="${fmt(LAUNCHER.ty * dp)}">
-${strokePath(BROW, true)}
-${EYES.map(e => strokePath(circlePath(e.cx, e.cy, RING_R), false)).join('\n')}
-${EYES.map(
-  e => `        <path
-            android:pathData="${circlePath(e.cx, e.cy, PUPIL_R)}"
-            android:fillColor="${INK.toUpperCase()}" />`,
-).join('\n')}
         <path
-            android:pathData="${BEAK}"
-            android:fillColor="${INK.toUpperCase()}" />
+            android:pathData="${FOLDER}"
+            android:strokeColor="${INK.toUpperCase()}"
+            android:strokeWidth="${STROKE}"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="${NEST}"
+            android:fillColor="${INK.toUpperCase()}"
+            android:fillType="evenOdd" />
     </group>
 </vector>
 `;
 
 const backgroundXml = `<?xml version="1.0" encoding="utf-8"?>
 <!--
-  The adaptive icon's background layer: amber, edge to edge, so whatever shape
-  the launcher masks out is amber with the face inside it. Generated by
-  scripts/render-icons.mjs.
+  The adaptive icon's background layer: robin's egg, edge to edge, so whatever
+  shape the launcher masks out is that blue with the mark inside it. Generated
+  by scripts/render-icons.mjs.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -232,7 +200,7 @@ const backgroundXml = `<?xml version="1.0" encoding="utf-8"?>
     android:viewportHeight="108">
     <path
         android:pathData="M0,0 L108,0 L108,108 L0,108 Z"
-        android:fillColor="${AMBER.toUpperCase()}" />
+        android:fillColor="${TILE.toUpperCase()}" />
 </vector>
 `;
 

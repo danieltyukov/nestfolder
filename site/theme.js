@@ -25,7 +25,7 @@ button.addEventListener('click', () => {
   const next = isDark() ? 'light' : 'dark';
   root.dataset.theme = next;
   try {
-    localStorage.setItem('owl-theme', next);
+    localStorage.setItem('nest-theme', next);
   } catch {
     // Storage refused. The choice still applies to this page view.
   }

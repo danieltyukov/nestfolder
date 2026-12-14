@@ -61,7 +61,7 @@ describe('the files pane', () => {
       'Photos',
       'Recordings',
       'kestrel.png',
-      'owl calls.zip',
+      'nightjar calls.zip',
       'readme.txt',
     ]);
   });
@@ -76,12 +76,12 @@ describe('the files pane', () => {
     expect(screen.getByRole('button', { name: /^kestrel\.png/ })).toHaveAccessibleName(
       /Syncing, 42 percent/,
     );
-    expect(screen.getByRole('button', { name: /^owl calls\.zip/ })).toHaveAccessibleName(
+    expect(screen.getByRole('button', { name: /^nightjar calls\.zip/ })).toHaveAccessibleName(
       /Only here/,
     );
 
     await user.click(screen.getByRole('button', { name: /^Recordings/ }));
-    expect(await screen.findByRole('button', { name: /^barn owl 4am\.wav/ })).toHaveAccessibleName(
+    expect(await screen.findByRole('button', { name: /^blackbird 4am\.wav/ })).toHaveAccessibleName(
       /Waiting/,
     );
     expect(screen.getByRole('button', { name: /^field notes\.md/ })).toHaveAccessibleName(

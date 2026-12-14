@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="app/icon-source.svg" width="128" alt="The Nestfolder icon: an owl's face with two ringed eyes under a V brow, ink on amber.">
+  <img src="app/icon-source.svg" width="128" alt="The Nestfolder icon: a folder standing in a woven nest, dark ink on robin's-egg blue.">
 </p>
 
 <h1 align="center">Nestfolder</h1>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/desktop-dark.webp">
-  <img src="docs/img/desktop-light.webp" alt="The Nestfolder desktop app: a sidebar with the sync folder and two paired devices each showing a status dot, a file list in the middle with a sync badge beside every name and one file part way through, and a status strip along the bottom.">
+  <img src="docs/img/desktop-light.webp" alt="The Nestfolder desktop app: a sidebar with the sync folder and a paired phone with a green status dot, a file list in the middle with a sync badge beside every name, one file part way through and one marked Only here, and a status strip along the bottom.">
 </picture>
 
 A folder that is the same on your Linux or Windows desktop and your Android
@@ -16,6 +16,10 @@ copy, so either one works offline and they catch up when they next see each
 other.
 
 Project site: <https://danieltyukov.github.io/nestfolder/>
+
+Looking for OWL Transfer, the secure file transfer service? That is
+[owltransfer.com](https://owltransfer.com), made by VOCRYPTE, and it is not
+related to this project.
 
 ## What it is
 
@@ -59,7 +63,7 @@ app going to the background Android suspends the connection, and the phone
 catches up the moment it is opened again. There is no foreground service in
 this release.
 
-<img src="docs/img/phone.webp" alt="The same folder on a phone: a header with the owl mark and the Nestfolder wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it." width="300">
+<img src="docs/img/phone.webp" alt="The same folder on a phone: a header with the nest mark and the Nestfolder wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it." width="300">
 
 ## Install
 
@@ -94,6 +98,17 @@ rather than a permission.
 
 The first launch creates the folder and starts listening. There is no account
 step to skip and nothing to configure before it works.
+
+**Upgrading from 0.1.** Version 0.2.0 gave the app its current name, so the
+packages, the installers and the Android app all have new names too. On Linux
+and Windows, install the new build and remove the earlier version with your
+package manager or from Settings, Apps. On its first start the new build moves
+the earlier version's data directory into its own, so the computer keeps its
+identity and its pairings, and renames the earlier default folder in your home
+directory to `~/Nestfolder` if your settings still pointed at it. A folder you
+chose yourself stays where it is. On Android the new name is a new app: install
+it, pair the phone again, move your files from the earlier folder into
+`/storage/emulated/0/Nestfolder`, and uninstall the earlier app.
 
 ## First run
 

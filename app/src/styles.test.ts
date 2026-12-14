@@ -85,8 +85,8 @@ describe('the stylesheets', () => {
   });
 
   it('never sets words in the accent, which only clears 3:1', () => {
-    // Amber is a user interface colour here: the focus ring, the in-flight arc,
-    // the current-pane tint, the mark. Anything that wants amber words takes
+    // The accent is a user interface colour here: the focus ring, the in-flight arc,
+    // the current-pane tint, the mark. Anything that wants accent-coloured words takes
     // accent-hover, which the token test holds at 4.5:1 in both themes.
     for (const sheet of COMPONENTS) {
       for (const [, selector] of sheet.code.matchAll(

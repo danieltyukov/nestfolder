@@ -7,13 +7,9 @@
     A rounded square rather than a full-bleed tile, because nothing masks a
     Linux application icon: the shape has to be the shape.
   -->
-  <rect width="1024" height="1024" rx="225" ry="225" fill="#e5a54a"/>
+  <rect width="1024" height="1024" rx="225" ry="225" fill="#7fcbd3"/>
   <g transform="translate(80 80) scale(27)">
-    <path d="M5,11 L16,6.5 L27,11" fill="none" stroke="#111214" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="10.5" cy="17" r="5" fill="none" stroke="#111214" stroke-width="2.2"/>
-    <circle cx="21.5" cy="17" r="5" fill="none" stroke="#111214" stroke-width="2.2"/>
-    <circle cx="10.5" cy="17" r="2.1" fill="#111214"/>
-    <circle cx="21.5" cy="17" r="2.1" fill="#111214"/>
-    <path d="M14.4,23.2 L17.6,23.2 L16,26.4 Z" fill="#111214"/>
+    <path d="M7.2,16.4 L7.2,8 Q7.2,6.8 8.4,6.8 L12.6,6.8 L14.6,9 L23.6,9 Q24.8,9 24.8,10.2 L24.8,16.4" fill="none" stroke="#101415" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3.4,16 L28.6,16 C27.8,23.3 22.4,26.2 16,26.2 C9.6,26.2 4.2,23.3 3.4,16 Z M7.4,19 C12.2,20.1 19.8,20.1 24.6,19 C24.3,19.8 24,20.3 23.6,20.7 C19.3,21.6 12.7,21.6 8.4,20.7 C8,20.2 7.7,19.7 7.4,19 Z" fill="#101415" fill-rule="evenodd"/>
   </g>
 </svg>

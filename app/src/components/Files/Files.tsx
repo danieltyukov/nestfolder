@@ -8,7 +8,7 @@ import type {
   Transfer,
 } from '../../backend/types.js';
 import { FolderOutGlyph, FolderPlusGlyph, PlusGlyph } from '../../icons/glyphs.js';
-import { OwlMark } from '../../icons/OwlMark.js';
+import { NestMark } from '../../icons/NestMark.js';
 import type { Pane } from '../../panes.js';
 import { Dialog } from '../Dialog.js';
 import { PAUSED_NOTE, PermissionCard, type StorageAccess } from '../PermissionCard.js';
@@ -245,7 +245,7 @@ export function Files({ backend, state, dir, onDir, onPane, onError, storage }: 
   return (
     <>
       <div className="files-head" data-window-drag="">
-        <OwlMark size={20} label="Nestfolder" className="files-brand" />
+        <NestMark size={20} label="Nestfolder" className="files-brand" />
         <Breadcrumb dir={dir} root={folderName(state.folder)} onDir={onDir} />
         <div className="files-tools">
           {/*

@@ -1,6 +1,6 @@
 import type { State } from '../backend/types.js';
 import { DesktopGlyph, PhoneGlyph, PlusGlyph } from '../icons/glyphs.js';
-import { OwlMark } from '../icons/OwlMark.js';
+import { NestMark } from '../icons/NestMark.js';
 import { PANES, PaneGlyph, type Pane } from '../panes.js';
 import { Wordmark } from './Wordmark.js';
 import './Sidebar.css';
@@ -30,7 +30,7 @@ export function Sidebar({ pane, onPane, state, framed }: SidebarProps) {
     <nav className="sidebar" aria-label="Main">
       {framed ? null : (
         <div className="brand" data-window-drag="">
-          <OwlMark size={20} label={null} className="brand-mark" />
+          <NestMark size={20} label={null} className="brand-mark" />
           <Wordmark className="brand-word" />
         </div>
       )}

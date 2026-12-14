@@ -11,7 +11,7 @@
 #
 # Renaming is not cosmetic. Subsetting is a modification, and the SIL Open Font
 # Licence reserves the original family name for unmodified versions, so the
-# subsets ship as Owl Sans / Owl Mono. Each keeps its upstream OFL.txt verbatim
+# subsets ship as Nest Sans / Nest Mono. Each keeps its upstream OFL.txt verbatim
 # beside it.
 #
 # Requires: python3 with fonttools and brotli (pip install 'fonttools[woff]').
@@ -37,8 +37,8 @@ UNICODES='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304
 # assert it is gone. Guessing it from the name table would miss the case that
 # matters: a record that carries the reserved name in a form no rule expects.
 FONTS=(
-  'instrumentsans|InstrumentSans[wdth,wght].ttf|sans|owl-sans|Owl Sans|Instrument Sans|wdth=100 wght=400:700'
-  'jetbrainsmono|JetBrainsMono[wght].ttf|mono|owl-mono|Owl Mono|JetBrains Mono|wght=400:700'
+  'instrumentsans|InstrumentSans[wdth,wght].ttf|sans|nest-sans|Nest Sans|Instrument Sans|wdth=100 wght=400:700'
+  'jetbrainsmono|JetBrainsMono[wght].ttf|mono|nest-mono|Nest Mono|JetBrains Mono|wght=400:700'
 )
 
 for spec in "${FONTS[@]}"; do

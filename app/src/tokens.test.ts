@@ -109,7 +109,7 @@ const THEMES = [
  * `accent` is the exception at 3:1, the threshold WCAG 1.4.11 sets for a user
  * interface component. It marks the current pane, draws the focus ring and
  * fills the in-flight arc, and a test below asserts it is never a text colour.
- * Anything that wants amber words uses `accent-hover`.
+ * Anything that wants accent-coloured words uses `accent-hover`.
  */
 /*
  * The three grounds text is set on. `surface-2` is the sidebar, and the
@@ -173,8 +173,8 @@ describe('tokens.css', () => {
 
     it(`${name}: the label on a filled accent control clears 4.5:1`, () => {
       // The primary button fills with accent-hover and letters itself in
-      // on-accent. White does that on the light ochre and not on the dark
-      // amber, which is why the dark palette swaps it for the ink.
+      // on-accent. White does that on the light teal and not on the pale dark
+      // theme blue, which is why the dark palette swaps it for the ink.
       expect(contrast(palette['--on-accent']!, palette['--accent-hover']!)).toBeGreaterThanOrEqual(
         4.5,
       );
@@ -247,7 +247,7 @@ describe('tokens.css', () => {
   });
 
   it('self-hosts both families under their renamed OFL subsets', () => {
-    for (const family of ['Owl Sans', 'Owl Mono']) {
+    for (const family of ['Nest Sans', 'Nest Mono']) {
       expect(CSS).toContain(`font-family: '${family}'`);
     }
     // Renamed because subsetting is a modification and the OFL reserves the
@@ -274,8 +274,8 @@ describe('tokens.css', () => {
  */
 describe('the shipped font binaries', () => {
   const FONTS = [
-    ['sans', 'Owl Sans', 'Instrument Sans'],
-    ['mono', 'Owl Mono', 'JetBrains Mono'],
+    ['sans', 'Nest Sans', 'Instrument Sans'],
+    ['mono', 'Nest Mono', 'JetBrains Mono'],
   ] as const;
 
   // Copyright, trademark and manufacturer. The OFL requires these to survive
@@ -283,7 +283,7 @@ describe('the shipped font binaries', () => {
   const ATTRIBUTION = new Set([0, 7, 8]);
 
   describe.each(FONTS)('%s', (dir, family, original) => {
-    const records = readNameTable(readBinary(`./fonts/${dir}/owl-${dir}.woff2`));
+    const records = readNameTable(readBinary(`./fonts/${dir}/nest-${dir}.woff2`));
 
     it('carries the reserved name in no record except attribution', () => {
       const leaks = records

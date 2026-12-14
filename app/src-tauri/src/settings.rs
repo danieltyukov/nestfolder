@@ -127,7 +127,7 @@ pub fn defaults<R: Runtime>(app: &AppHandle<R>) -> Settings {
             .unwrap_or_else(|_| std::env::temp_dir());
         Settings {
             folder: home.join(crate::legacy::FOLDER),
-            device_name: hostname().unwrap_or_else(|| "This computer".to_string()),
+            device_name: default_device_name(),
         }
     }
 }
@@ -176,6 +176,12 @@ fn parse_port(value: Option<&str>, name: &str, fallback: u16) -> u16 {
             fallback
         }),
     }
+}
+
+/// The device name a desktop starts with when nothing chose one.
+#[cfg(not(target_os = "android"))]
+pub(crate) fn default_device_name() -> String {
+    hostname().unwrap_or_else(|| "This computer".to_string())
 }
 
 /// The machine's name, for the default device name.

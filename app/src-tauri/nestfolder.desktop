@@ -15,7 +15,7 @@ StartupNotify=true
 # GNOME pairs a window with a launcher by that class, and this file is named
 # after the product, not the binary, so the class has to be spelled out here.
 # Without it the dock shows the running window under a blank icon beside the
-# pinned owl. A test in lib.rs keeps this equal to mainBinaryName.
+# pinned mark. A test in lib.rs keeps this equal to mainBinaryName.
 StartupWMClass=nestfolder
 {{#if mime_type}}
 MimeType={{mime_type}}

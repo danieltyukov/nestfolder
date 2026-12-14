@@ -22,16 +22,16 @@
  */
 
 @font-face {
-  font-family: 'Owl Sans';
-  src: url('./fonts/sans/owl-sans.woff2') format('woff2');
+  font-family: 'Nest Sans';
+  src: url('./fonts/sans/nest-sans.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Owl Mono';
-  src: url('./fonts/mono/owl-mono.woff2') format('woff2');
+  font-family: 'Nest Mono';
+  src: url('./fonts/mono/nest-mono.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -39,24 +39,25 @@
 
 :root {
   /*
-   * Night and amber, which is where an owl lives: a cool near-black ink and a
-   * warm accent, the pair the eyes make against the dark. The ground is warm
-   * paper and the ink is cool, so the accent is the only hot thing on a light
-   * screen and the only light thing on a dark one.
+   * Eggshell and robin's egg, which is what a nest holds: a pale, faintly green
+   * ground and a cool blue accent, with twig-dark ink for the text. The accent
+   * is the one saturated thing on a light screen and the one light, coloured
+   * thing on a dark one.
    *
-   * Green is spoken for by the synced state, which is why the accent is never
-   * in that hue family and never marks a file as up to date. Amber means in
+   * Green is spoken for by the synced state, which is why the accent stays on
+   * the blue side of teal and never marks a file as up to date. Blue means in
    * flight; green means done. Confusing the two is the one colour mistake this
-   * interface cannot afford.
+   * interface cannot afford, and tokens.test.ts holds the accent's hue away
+   * from green in both themes.
    */
-  --bg: #f8f7f4;
+  --bg: #f6f7f3;
   --surface: #ffffff;
   /* Inset areas: the sidebar, a row's hover ground on a surface panel, the
      track behind a progress ring. */
-  --surface-2: #f1efea;
-  --border: #e6e3dc;
-  --border-strong: #d3cfc6;
-  --text: #17181a;
+  --surface-2: #eef0eb;
+  --border: #e0e3dc;
+  --border-strong: #cdd1c8;
+  --text: #16191a;
   /*
    * Both greys are darker than the plan's, and the reason is `--surface-2`.
    *
@@ -73,24 +74,24 @@
    */
   --muted: #5e6065;
   --faint: #6a6c71;
-  --accent: #a35f14;
-  --accent-hover: #8a4f0f;
-  --accent-tint: #f7ecdc;
+  --accent: #2a7f8c;
+  --accent-hover: #1d6470;
+  --accent-tint: #e1f1f2;
   --on-accent: #ffffff;
   --success: #2f7a4a;
   --danger: #b3372e;
-  --info: #2b5f9e;
+  --info: #4f54a6;
 
   /* Not a colour so much as a scrim: the text colour at a few percent. It adds
      no hue, which is why it is allowed alongside a palette that is closed. */
-  --hover: rgba(23, 24, 26, 0.045);
-  --pressed: rgba(23, 24, 26, 0.08);
+  --hover: rgba(22, 25, 26, 0.045);
+  --pressed: rgba(22, 25, 26, 0.08);
 
   /* The two things that sit above the page rather than in it: the scrim behind
      a dialog and the lift under a dialog or a menu. Nothing else in the
      interface casts a shadow. */
-  --scrim: rgba(23, 24, 26, 0.4);
-  --shadow-pop: 0 10px 28px rgba(23, 24, 26, 0.18);
+  --scrim: rgba(22, 25, 26, 0.4);
+  --shadow-pop: 0 10px 28px rgba(22, 25, 26, 0.18);
 
   /*
    * Two radii: 6px for controls, 10px for panels. A third radius is the first
@@ -104,8 +105,8 @@
   --dur-slow: 320ms;
   --ease: cubic-bezier(0.165, 0.84, 0.44, 1);
 
-  --font-sans: 'Owl Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Owl Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Nest Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Nest Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* 15px, not 16px. A dense list reads better a notch down, and every other
      step is measured from it. */
@@ -138,23 +139,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #111214;
-    --surface: #191a1d;
-    --surface-2: #1f2024;
-    --border: #2a2b30;
-    --border-strong: #3a3b41;
-    --text: #e9e7e2;
-    --muted: #9a9ba1;
-    --faint: #86878e;
-    --accent: #e5a54a;
-    --accent-hover: #efb765;
-    --accent-tint: #2b2216;
-    --on-accent: #111214;
+    --bg: #101415;
+    --surface: #171c1d;
+    --surface-2: #1d2324;
+    --border: #283032;
+    --border-strong: #384244;
+    --text: #e8ebe7;
+    --muted: #9ea2a6;
+    --faint: #8b8f94;
+    --accent: #7fcbd3;
+    --accent-hover: #9fdbe1;
+    --accent-tint: #142a2d;
+    --on-accent: #101415;
     --success: #6fbf8a;
     --danger: #e07068;
-    --info: #7fb0ea;
-    --hover: rgba(233, 231, 226, 0.06);
-    --pressed: rgba(233, 231, 226, 0.1);
+    --info: #a3a9f2;
+    --hover: rgba(232, 235, 231, 0.06);
+    --pressed: rgba(232, 235, 231, 0.1);
     --scrim: rgba(0, 0, 0, 0.6);
     --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
@@ -162,23 +163,23 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #111214;
-  --surface: #191a1d;
-  --surface-2: #1f2024;
-  --border: #2a2b30;
-  --border-strong: #3a3b41;
-  --text: #e9e7e2;
-  --muted: #9a9ba1;
-  --faint: #86878e;
-  --accent: #e5a54a;
-  --accent-hover: #efb765;
-  --accent-tint: #2b2216;
-  --on-accent: #111214;
+  --bg: #101415;
+  --surface: #171c1d;
+  --surface-2: #1d2324;
+  --border: #283032;
+  --border-strong: #384244;
+  --text: #e8ebe7;
+  --muted: #9ea2a6;
+  --faint: #8b8f94;
+  --accent: #7fcbd3;
+  --accent-hover: #9fdbe1;
+  --accent-tint: #142a2d;
+  --on-accent: #101415;
   --success: #6fbf8a;
   --danger: #e07068;
-  --info: #7fb0ea;
-  --hover: rgba(233, 231, 226, 0.06);
-  --pressed: rgba(233, 231, 226, 0.1);
+  --info: #a3a9f2;
+  --hover: rgba(232, 235, 231, 0.06);
+  --pressed: rgba(232, 235, 231, 0.1);
   --scrim: rgba(0, 0, 0, 0.6);
   --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.5);
   color-scheme: dark;

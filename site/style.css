@@ -207,8 +207,9 @@ code {
 
 /* No local pair of button tokens, unlike the sibling project's site: --accent
    and --on-accent already flip together with the theme, and both directions
-   clear 4.5:1. White on the light ochre is 4.6:1, and the dark amber is light
-   enough that its readable foreground is the page ground rather than white. */
+   clear 4.5:1. White on the light teal is 4.6:1, and the dark theme's robin's
+   egg is light enough that its readable foreground is the page ground rather
+   than white. */
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);

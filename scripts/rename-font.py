@@ -37,7 +37,7 @@ def _instance_names(font: TTFont) -> tuple[frozenset[int], dict[int, int]]:
     """Style and axis name IDs to leave alone, and PostScript IDs to rewrite.
 
     An fvar instance's subfamily name is "Regular" or "Bold"; rewriting it to
-    the family name would leave a font whose styles are all called "Owl Mono".
+    the family name would leave a font whose styles are all called "Nest Mono".
     Its PostScript name, on the other hand, is a full name and does carry the
     family.
     """

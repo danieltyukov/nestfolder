@@ -17,7 +17,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
  *
  * It appears at two sizes: 14px in a file row, where it is that file's share of
  * the transfer, and 10px in the status strip, where it is the whole folder's.
- * Same arc, same amber, so the row and the strip are visibly talking about the
+ * Same arc, same accent, so the row and the strip are visibly talking about the
  * same thing.
  *
  * Decorative on purpose. Every place it is drawn, the text beside it already

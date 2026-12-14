@@ -10,7 +10,7 @@ describe('the mock backend', () => {
       'Photos',
       'Recordings',
       'kestrel.png',
-      'owl calls.zip',
+      'nightjar calls.zip',
       'readme.txt',
     ]);
     expect((await mock.listDir('Photos')).map(e => e.name)).toEqual([

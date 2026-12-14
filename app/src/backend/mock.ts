@@ -155,10 +155,10 @@ function defaultEntries(now: number): DirEntry[] {
     dir('Photos', 12 * MINUTE),
     file('kestrel.png', 3_140_000, 40_000, { kind: 'syncing', progress: 0.42 }),
     dir('Recordings', 2 * HOUR),
-    file('owl calls.zip', 48_200_000, 5 * HOUR, { kind: 'local' }),
+    file('nightjar calls.zip', 48_200_000, 5 * HOUR, { kind: 'local' }),
     file('Photos/harbour at dusk.jpg', 2_430_000, 12 * MINUTE),
     file('Photos/lighthouse.jpg', 1_870_000, 26 * HOUR),
-    file('Recordings/barn owl 4am.wav', 18_600_000, 2 * HOUR, { kind: 'waiting' }),
+    file('Recordings/blackbird 4am.wav', 18_600_000, 2 * HOUR, { kind: 'waiting' }),
     file('Recordings/field notes.md', 2_940, 3 * HOUR, { kind: 'conflict' }),
   ];
 }

@@ -14,7 +14,7 @@
   the window from the two named colours below.
 -->
 <resources>
-    <color name="owl_ground_light">#F8F7F4</color>
-    <color name="owl_ground_dark">#111214</color>
+    <color name="owl_ground_light">#F6F7F3</color>
+    <color name="owl_ground_dark">#101415</color>
     <color name="owl_ground">@color/owl_ground_light</color>
 </resources>

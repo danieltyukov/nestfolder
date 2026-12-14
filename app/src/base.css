@@ -197,7 +197,7 @@ time,
 
 /*
  * The one filled button on a screen: Pair, Accept, Connect. Filled with the
- * darker amber and lettered in --on-accent, which the token sheet holds at
+ * darker accent and lettered in --on-accent, which the token sheet holds at
  * 4.5:1 in both themes. Everything else stays a hairline button, which is what
  * makes this one read as the thing to press.
  */

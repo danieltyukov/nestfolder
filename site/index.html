@@ -15,7 +15,7 @@
       // repainting to dark after the stylesheet has already been applied. It
       // reads one key and sets one attribute; the CSS does the rest.
       try {
-        var t = localStorage.getItem('owl-theme');
+        var t = localStorage.getItem('nest-theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {
         // Private mode, or storage disabled. The page is correct without it.
@@ -31,25 +31,25 @@
       <div class="wrap head-inner">
         <div class="brand">
           <!--
-            The same drawing as the app's OwlMark and the launcher icons: a V
-            brow, two ringed eyes that also read as two lenses, and a beak. It
-            is decoration beside the wordmark, so it is hidden from assistive
-            technology rather than given a label that repeats the words under it.
+            The same drawing as the app's NestMark and the launcher icons: a
+            folder standing in a woven nest. It is decoration beside the
+            wordmark, so it is hidden from assistive technology rather than
+            given a label that repeats the words under it.
           -->
           <svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
             <path
-              d="M5,11 L16,6.5 L27,11"
+              d="M7.2,16.4 L7.2,8 Q7.2,6.8 8.4,6.8 L12.6,6.8 L14.6,9 L23.6,9 Q24.8,9 24.8,10.2 L24.8,16.4"
               fill="none"
               stroke="currentColor"
               stroke-width="2.2"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
-            <circle cx="10.5" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2.2" />
-            <circle cx="21.5" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2.2" />
-            <circle cx="10.5" cy="17" r="2.1" fill="currentColor" />
-            <circle cx="21.5" cy="17" r="2.1" fill="currentColor" />
-            <path d="M14.4,23.2 L17.6,23.2 L16,26.4 Z" fill="currentColor" />
+            <path
+              d="M3.4,16 L28.6,16 C27.8,23.3 22.4,26.2 16,26.2 C9.6,26.2 4.2,23.3 3.4,16 Z M7.4,19 C12.2,20.1 19.8,20.1 24.6,19 C24.3,19.8 24,20.3 23.6,20.7 C19.3,21.6 12.7,21.6 8.4,20.7 C8,20.2 7.7,19.7 7.4,19 Z"
+              fill="currentColor"
+              fill-rule="evenodd"
+            />
           </svg>
           <h1 class="wordmark">Nestfolder</h1>
         </div>
@@ -118,14 +118,14 @@
             src="../docs/img/desktop-light.webp"
             width="2880"
             height="1720"
-            alt="The Nestfolder desktop app: a sidebar with the sync folder and two paired devices each showing a status dot, a file list in the middle with a sync badge beside every name and one file part way through, and a status strip along the bottom."
+            alt="The Nestfolder desktop app: a sidebar with the sync folder and a paired phone with a green status dot, a file list in the middle with a sync badge beside every name, one file part way through and one marked Only here, and a status strip along the bottom."
           />
           <img
             class="shot-dark"
             src="../docs/img/desktop-dark.webp"
             width="2880"
             height="1720"
-            alt="The Nestfolder desktop app: a sidebar with the sync folder and two paired devices each showing a status dot, a file list in the middle with a sync badge beside every name and one file part way through, and a status strip along the bottom."
+            alt="The Nestfolder desktop app: a sidebar with the sync folder and a paired phone with a green status dot, a file list in the middle with a sync badge beside every name, one file part way through and one marked Only here, and a status strip along the bottom."
           />
         </div>
         <div class="shot-narrow">
@@ -133,15 +133,15 @@
             class="shot-light"
             src="../docs/img/phone.webp"
             width="780"
-            height="1733"
-            alt="The same folder on a phone: a header with the owl mark and the Nestfolder wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it."
+            height="1732"
+            alt="The same folder on a phone: a header with the nest mark and the Nestfolder wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it."
           />
           <img
             class="shot-dark"
             src="../docs/img/phone-dark.webp"
             width="780"
-            height="1733"
-            alt="The same folder on a phone: a header with the owl mark and the Nestfolder wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it."
+            height="1732"
+            alt="The same folder on a phone: a header with the nest mark and the Nestfolder wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it."
           />
         </div>
       </figure>
@@ -224,6 +224,11 @@
           <a href="https://github.com/danieltyukov/nestfolder">github.com/danieltyukov/nestfolder</a>
           &middot;
           <a href="https://github.com/danieltyukov/nestfolder/blob/master/LICENSE">MIT</a>
+        </p>
+        <p class="fonts">
+          Looking for OWL Transfer, the secure file transfer service? That is
+          <a href="https://owltransfer.com">owltransfer.com</a>, made by VOCRYPTE, and it is not
+          related to this project.
         </p>
         <p class="fonts">
           Set in subsets of two fonts, each licensed under the SIL Open Font License 1.1 and

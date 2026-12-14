@@ -7,7 +7,7 @@
  * An inset dashed border rather than a rectangle around the whole window, and
  * a wash rather than a fill. The list stays readable underneath, which matters:
  * what is already in the folder is what tells a person they are dropping into
- * the right one. The amber border and the hint carry the signal, so the ground
+ * the right one. The accent border and the hint carry the signal, so the ground
  * does not have to.
  */
 .dropzone::after {

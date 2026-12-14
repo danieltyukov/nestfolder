@@ -38,7 +38,7 @@ pub fn migrate(data_dir: &Path, home: &Path) {
             move_data_dir(&parent.join(LEGACY_IDENTIFIER), data_dir);
         }
     }
-    move_default_folder(data_dir, home);
+    move_default_folder(data_dir, home, &crate::settings::default_device_name);
 }
 
 /// Moves the old data directory to `new`, entry by entry when `new` exists.
@@ -50,7 +50,11 @@ fn move_data_dir(old: &Path, new: &Path) -> bool {
         return false;
     }
     let moved = if new.exists() {
-        move_entries(old, new)
+        // The webview makes a few directories of its own in `new` before this
+        // runs, so those names are taken and their old copies stay behind.
+        // Everything left once the rest has moved is one of those, a cache the
+        // new install has already made for itself, so the old directory goes.
+        move_entries(old, new).and_then(|()| std::fs::remove_dir_all(old))
     } else {
         new.parent().map(std::fs::create_dir_all);
         rename_or_copy(old, new)
@@ -69,31 +73,59 @@ fn move_data_dir(old: &Path, new: &Path) -> bool {
     }
 }
 
-/// Renames `home/OwlTransfer` to `home/Nestfolder` when the stored settings
-/// still point at the old default, and stores the new path.
+/// Renames `home/OwlTransfer` to `home/Nestfolder` when the settings still
+/// point at the old default, and stores the folder that ends up in use.
 ///
 /// A folder the person chose themselves is theirs and is never touched. When
 /// both folders exist the old one stays in use, because moving files into a
 /// folder that already has some is a merge, not a rename.
-fn move_default_folder(data_dir: &Path, home: &Path) -> Option<PathBuf> {
-    let mut stored = crate::settings::read(data_dir)?;
+///
+/// The one thing this must never do is leave the index describing one folder
+/// while the engine opens another: an index full of entries over an empty
+/// folder reads as every file deleted, and the deletes would sync to the other
+/// device. So whenever an old install is found, `settings.json` is written with
+/// the folder that actually holds its files.
+fn move_default_folder(
+    data_dir: &Path,
+    home: &Path,
+    device_name: &dyn Fn() -> String,
+) -> Option<PathBuf> {
     let old = home.join(LEGACY_FOLDER);
-    if stored.folder != old {
+    let new = home.join(FOLDER);
+    let (mut settings, unsaved) = match crate::settings::read(data_dir) {
+        Some(settings) => (settings, false),
+        // An earlier version could run without ever writing settings.json, and
+        // its folder was then the default. Its index describes that folder.
+        None if old.is_dir() && data_dir.join("index.json").is_file() => (
+            Settings {
+                folder: old.clone(),
+                device_name: device_name(),
+            },
+            true,
+        ),
+        None => return None,
+    };
+    if settings.folder != old {
         return None;
     }
-    let new = home.join(FOLDER);
     if new.exists() {
         tracing::warn!(old = %old.display(), new = %new.display(), "both folders exist; still syncing the old one");
+        if unsaved {
+            save(&settings, data_dir);
+        }
         return None;
     }
     if old.exists() {
         if let Err(error) = std::fs::rename(&old, &new) {
             tracing::warn!(from = %old.display(), %error, "could not rename the sync folder; still syncing the old one");
+            if unsaved {
+                save(&settings, data_dir);
+            }
             return None;
         }
     }
-    stored.folder = new.clone();
-    save(&stored, data_dir);
+    settings.folder = new.clone();
+    save(&settings, data_dir);
     tracing::info!(folder = %new.display(), "the sync folder now has the new name");
     Some(new)
 }
@@ -168,6 +200,10 @@ mod tests {
         }
     }
 
+    fn laptop() -> String {
+        "laptop".to_string()
+    }
+
     fn settings(folder: &Path) -> Settings {
         Settings {
             folder: folder.to_path_buf(),
@@ -190,7 +226,7 @@ mod tests {
         std::fs::write(home.join(LEGACY_FOLDER).join("note.txt"), b"kept").unwrap();
 
         assert!(move_data_dir(&old, &new));
-        let folder = move_default_folder(&new, &home).expect("the default folder moves");
+        let folder = move_default_folder(&new, &home, &laptop).expect("the default folder moves");
 
         assert_eq!(std::fs::read(new.join("device.json")).unwrap(), b"identity");
         assert!(new.join("peers.json").is_file());
@@ -198,7 +234,10 @@ mod tests {
         assert_eq!(folder, home.join(FOLDER));
         assert_eq!(std::fs::read(folder.join("note.txt")).unwrap(), b"kept");
         assert!(!home.join(LEGACY_FOLDER).exists());
-        assert_eq!(crate::settings::read(&new).unwrap().folder, home.join(FOLDER));
+        assert_eq!(
+            crate::settings::read(&new).unwrap().folder,
+            home.join(FOLDER)
+        );
     }
 
     #[test]
@@ -224,12 +263,21 @@ mod tests {
         std::fs::create_dir_all(&old).unwrap();
         std::fs::create_dir_all(&new).unwrap();
         std::fs::write(old.join("device.json"), b"identity").unwrap();
-        std::fs::write(new.join("webview.db"), b"x").unwrap();
+        std::fs::create_dir_all(old.join("mediakeys/v1")).unwrap();
+        std::fs::write(old.join("mediakeys/v1/salt"), b"old").unwrap();
+        std::fs::create_dir_all(new.join("mediakeys/v1")).unwrap();
+        std::fs::write(new.join("mediakeys/v1/salt"), b"new").unwrap();
 
         assert!(move_data_dir(&old, &new));
         assert_eq!(std::fs::read(new.join("device.json")).unwrap(), b"identity");
-        assert!(new.join("webview.db").exists());
-        assert!(!old.exists());
+        assert_eq!(
+            std::fs::read(new.join("mediakeys/v1/salt")).unwrap(),
+            b"new"
+        );
+        assert!(
+            !old.exists(),
+            "the webview's leftovers go with the old directory"
+        );
     }
 
     #[test]
@@ -240,7 +288,7 @@ mod tests {
         let chosen = root.0.join("Documents/Shared");
         settings(&chosen).save(&data).unwrap();
 
-        assert_eq!(move_default_folder(&data, &home), None);
+        assert_eq!(move_default_folder(&data, &home, &laptop), None);
         assert_eq!(crate::settings::read(&data).unwrap().folder, chosen);
     }
 
@@ -253,7 +301,7 @@ mod tests {
         std::fs::create_dir_all(home.join(FOLDER)).unwrap();
         settings(&home.join(LEGACY_FOLDER)).save(&data).unwrap();
 
-        assert_eq!(move_default_folder(&data, &home), None);
+        assert_eq!(move_default_folder(&data, &home, &laptop), None);
         assert_eq!(
             crate::settings::read(&data).unwrap().folder,
             home.join(LEGACY_FOLDER)
@@ -267,8 +315,57 @@ mod tests {
         let home = root.0.join("home");
         settings(&home.join(LEGACY_FOLDER)).save(&data).unwrap();
 
-        assert_eq!(move_default_folder(&data, &home), Some(home.join(FOLDER)));
+        assert_eq!(
+            move_default_folder(&data, &home, &laptop),
+            Some(home.join(FOLDER))
+        );
         assert!(!home.join(FOLDER).exists());
+    }
+
+    #[test]
+    fn an_install_that_never_wrote_settings_keeps_its_files_under_its_index() {
+        // What 0.1.x left on a real machine: an identity and an index, no
+        // settings.json, and the files in the old default folder.
+        let root = Scratch::new("unsaved");
+        let home = root.0.join("home");
+        let share = root.0.join("share");
+        let old = share.join(LEGACY_IDENTIFIER);
+        let new = share.join("com.danieltyukov.nestfolder");
+        std::fs::create_dir_all(&old).unwrap();
+        std::fs::write(old.join("device.json"), b"identity").unwrap();
+        std::fs::write(old.join("index.json"), b"{}").unwrap();
+        std::fs::create_dir_all(home.join(LEGACY_FOLDER)).unwrap();
+        std::fs::write(home.join(LEGACY_FOLDER).join("photo.jpg"), b"jpg").unwrap();
+
+        assert!(move_data_dir(&old, &new));
+        assert_eq!(
+            move_default_folder(&new, &home, &laptop),
+            Some(home.join(FOLDER))
+        );
+
+        let stored = crate::settings::read(&new).expect("settings.json is written");
+        assert_eq!(stored.folder, home.join(FOLDER));
+        assert_eq!(stored.device_name, "laptop");
+        assert!(home.join(FOLDER).join("photo.jpg").is_file());
+    }
+
+    #[test]
+    fn an_unsaved_install_with_both_folders_is_pinned_to_the_old_one() {
+        let root = Scratch::new("unsaved-both");
+        let data = root.0.join("data");
+        let home = root.0.join("home");
+        std::fs::create_dir_all(&data).unwrap();
+        std::fs::write(data.join("index.json"), b"{}").unwrap();
+        std::fs::create_dir_all(home.join(LEGACY_FOLDER)).unwrap();
+        std::fs::create_dir_all(home.join(FOLDER)).unwrap();
+
+        assert_eq!(move_default_folder(&data, &home, &laptop), None);
+        assert_eq!(
+            crate::settings::read(&data)
+                .expect("settings.json is written")
+                .folder,
+            home.join(LEGACY_FOLDER)
+        );
     }
 
     #[test]
@@ -277,6 +374,6 @@ mod tests {
         let new = root.0.join("new");
         assert!(!move_data_dir(&root.0.join(LEGACY_IDENTIFIER), &new));
         assert!(!new.exists());
-        assert_eq!(move_default_folder(&new, &root.0), None);
+        assert_eq!(move_default_folder(&new, &root.0, &laptop), None);
     }
 }

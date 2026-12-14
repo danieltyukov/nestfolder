@@ -1,5 +1,5 @@
 import type { WindowFrame } from '../backend/types.js';
-import { OwlMark } from '../icons/OwlMark.js';
+import { NestMark } from '../icons/NestMark.js';
 import { WindowControls } from './WindowControls.js';
 import { Wordmark } from './Wordmark.js';
 import './TitleBar.css';
@@ -22,7 +22,7 @@ export function TitleBar({ frame, title, onError }: TitleBarProps) {
   return (
     <header className="titlebar" data-window-drag="">
       <div className="titlebar-brand">
-        <OwlMark size={18} label={null} className="brand-mark" />
+        <NestMark size={18} label={null} className="brand-mark" />
         <Wordmark className="brand-word" />
       </div>
 

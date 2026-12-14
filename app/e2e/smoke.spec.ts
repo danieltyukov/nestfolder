@@ -101,7 +101,7 @@ test('the dark theme reaches every ground, not only the page', async ({ page }) 
   const bg = await page.evaluate(() =>
     getComputedStyle(document.body).getPropertyValue('background-color'),
   );
-  expect(bg).toBe('rgb(17, 18, 20)');
+  expect(bg).toBe('rgb(16, 20, 21)');
 
   await shot(page, 'dark');
 });
