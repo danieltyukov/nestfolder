@@ -155,6 +155,6 @@ describe('the settings pane', () => {
     expect(about).toHaveTextContent('0.1.0');
 
     await user.click(within(about).getByRole('button', { name: /open source/ }));
-    expect(open).toHaveBeenCalledWith('https://github.com/danieltyukov/owl-transfer');
+    expect(open).toHaveBeenCalledWith('https://github.com/danieltyukov/nestfolder');
   });
 });

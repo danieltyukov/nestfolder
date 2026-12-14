@@ -11,6 +11,8 @@
 mod android;
 mod commands;
 mod engine;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+mod legacy;
 mod settings;
 
 use owl_core::{Config, DeviceKind};
@@ -72,7 +74,7 @@ fn instance_id(dir: &std::ffi::OsStr) -> String {
 
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
     dir.hash(&mut hasher);
-    format!("com.owltransfer.app.i{:016x}", hasher.finish())
+    format!("com.danieltyukov.nestfolder.i{:016x}", hasher.finish())
 }
 
 /// Logs to logcat on Android and to the terminal everywhere else.
@@ -86,7 +88,7 @@ fn init_logging() {
     android_logger::init_once(
         android_logger::Config::default()
             .with_max_level(log::LevelFilter::Info)
-            .with_tag("owl-transfer"),
+            .with_tag("nestfolder"),
     );
 
     #[cfg(not(target_os = "android"))]
@@ -170,6 +172,13 @@ pub fn run() {
         .setup(|app| {
             let handle = app.handle();
             let data_dir = settings::data_dir(handle);
+            // Before the settings are read, so a desktop that ran the app
+            // under its earlier name starts with its identity, pairings and
+            // folder already in their new places. See legacy.rs.
+            #[cfg(not(any(target_os = "android", target_os = "ios")))]
+            if let Ok(home) = handle.path().home_dir() {
+                legacy::migrate(&data_dir, &home);
+            }
             let current = settings::Settings::load_or_create(handle, &data_dir);
             let (tcp_port, beacon_port) = settings::ports();
             let paused = start_paused(handle);
@@ -181,7 +190,7 @@ pub fn run() {
                 tcp_port,
                 beacon_port,
                 paused,
-                "OwlTransfer starting"
+                "Nestfolder starting"
             );
 
             let config = Config {
@@ -209,7 +218,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building OwlTransfer")
+        .expect("error while building Nestfolder")
         .run(|app, event| {
             // The index and the peer list are written here. Everything else the
             // engine holds is already on disk, but an index that was never
@@ -290,7 +299,7 @@ mod tests {
     /// icon beside the pinned one.
     #[test]
     fn the_launcher_claims_the_window_class() {
-        let template = include_str!("../owl-transfer.desktop");
+        let template = include_str!("../nestfolder.desktop");
         let class = template
             .lines()
             .find_map(|line| line.strip_prefix("StartupWMClass="))

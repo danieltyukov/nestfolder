@@ -23,7 +23,7 @@ from pathlib import Path
 
 import websocket
 
-PACKAGE = "com.owltransfer.app"
+PACKAGE = "com.danieltyukov.nestfolder"
 ACTIVITY = f"{PACKAGE}/.MainActivity"
 
 
@@ -117,7 +117,7 @@ class Phone:
 
     # The folder on the device
 
-    FOLDER = "/storage/emulated/0/OwlTransfer"
+    FOLDER = "/storage/emulated/0/Nestfolder"
 
     def listing(self, rel: str = "") -> list[str]:
         where = f"{self.FOLDER}/{rel}".rstrip("/")

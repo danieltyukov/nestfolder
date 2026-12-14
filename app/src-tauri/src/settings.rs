@@ -5,7 +5,7 @@
 //! person can change that the engine needs before it starts:
 //!
 //! ```json
-//! { "folder": "/home/you/OwlTransfer", "device_name": "your-machine" }
+//! { "folder": "/home/you/Nestfolder", "device_name": "your-machine" }
 //! ```
 //!
 //! On Android `MainActivity` reads the same file to find out where to drop a
@@ -24,7 +24,7 @@ pub const DEFAULT_BEACON_PORT: u16 = 52735;
 /// The folder on Android. It is under shared storage on purpose, so that every
 /// file manager and gallery on the phone can see what was synced.
 #[cfg(target_os = "android")]
-const ANDROID_FOLDER: &str = "/storage/emulated/0/OwlTransfer";
+const ANDROID_FOLDER: &str = "/storage/emulated/0/Nestfolder";
 
 const FILE: &str = "settings.json";
 
@@ -73,7 +73,7 @@ impl Settings {
     }
 }
 
-fn read(dir: &Path) -> Option<Settings> {
+pub(crate) fn read(dir: &Path) -> Option<Settings> {
     let path = dir.join(FILE);
     let raw = std::fs::read(&path).ok()?;
     match serde_json::from_slice(&raw) {
@@ -126,7 +126,7 @@ pub fn defaults<R: Runtime>(app: &AppHandle<R>) -> Settings {
             .home_dir()
             .unwrap_or_else(|_| std::env::temp_dir());
         Settings {
-            folder: home.join("OwlTransfer"),
+            folder: home.join(crate::legacy::FOLDER),
             device_name: hostname().unwrap_or_else(|| "This computer".to_string()),
         }
     }

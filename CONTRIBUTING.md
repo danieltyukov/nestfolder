@@ -106,7 +106,7 @@ cd app; npx tauri build --bundles nsis,msi
 ```
 
 `tauri.windows.conf.json` is merged over `tauri.conf.json` on Windows, which is
-where the product becomes "OwlTransfer" for the installer and the Start menu.
+where the product becomes "Nestfolder" for the installer and the Start menu.
 
 **Android.** Needs JDK 21, the Android SDK, NDK 27 or newer, and the Rust
 targets:
@@ -155,7 +155,7 @@ a fifth for its own log filter:
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `OWL_DATA_DIR` | the platform app data directory | Where `device.json`, `peers.json`, `index.json` and `settings.json` go |
-| `OWL_FOLDER` | `~/OwlTransfer` | The folder to sync |
+| `OWL_FOLDER` | `~/Nestfolder` | The folder to sync |
 | `OWL_PORT` | `52734` | The TCP port this instance listens on |
 | `OWL_BEACON_PORT` | `52735` | The UDP discovery port. `0` disables the beacon |
 | `OWL_LOG` | `info` | The `tracing` filter on the desktop, read by `lib.rs` rather than by `settings.rs`. `OWL_LOG` rather than `RUST_LOG` so that turning this app up to debug does not turn up every other Rust program in the same shell |
@@ -167,10 +167,10 @@ and its own TCP port:
 
 ```
 OWL_DATA_DIR=/tmp/owl-b \
-OWL_FOLDER="$HOME/OwlTransferB" \
+OWL_FOLDER="$HOME/NestfolderB" \
 OWL_PORT=52744 \
 OWL_BEACON_PORT=0 \
-  ./owl-transfer
+  ./nestfolder
 ```
 
 `OWL_FOLDER` is read once, at startup. Renaming the device or moving the folder
@@ -195,9 +195,9 @@ Devices, Pair by address, `10.0.2.2` and `52734`, then accept on the desktop.
 
 | Platform | Directory |
 | --- | --- |
-| Linux | `~/.local/share/com.owltransfer.app/` |
-| Windows | `%APPDATA%\com.owltransfer.app\` |
-| Android | the app's private files directory, reachable with `adb shell run-as com.owltransfer.app` |
+| Linux | `~/.local/share/com.danieltyukov.nestfolder/` |
+| Windows | `%APPDATA%\com.danieltyukov.nestfolder\` |
+| Android | the app's private files directory, reachable with `adb shell run-as com.danieltyukov.nestfolder` |
 
 Four files live there. `device.json` holds the certificate and its private key
 and is the device's identity, so deleting it makes a new device that every peer
@@ -248,7 +248,7 @@ material:
 
 | Secret | Value |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | The release keystore, base64 encoded: `base64 -w0 owl-transfer-release.jks` |
+| `ANDROID_KEYSTORE_BASE64` | The release keystore, base64 encoded: `base64 -w0 nestfolder-release.jks` |
 | `ANDROID_KEYSTORE_PASSWORD` | Store password |
 | `ANDROID_KEY_ALIAS` | Key alias |
 | `ANDROID_KEY_PASSWORD` | Key password |

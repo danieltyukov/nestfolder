@@ -29,7 +29,7 @@ that have to pass before a reconnection can be called late.
 
 | | |
 | --- | --- |
-| The binary | `target/debug/owl-transfer`, from `cd app && npx tauri build --debug --no-bundle`. Point `OWL_BINARY` somewhere else to use another build. |
+| The binary | `target/debug/nestfolder`, from `cd app && npx tauri build --debug --no-bundle`. Point `OWL_BINARY` somewhere else to use another build. |
 | `tauri-driver` | `cargo install tauri-driver --locked`. Override with `TAURI_DRIVER`. |
 | `WebKitWebDriver` | On Debian and Ubuntu, `apt install webkit2gtk-driver`. |
 | A desktop session | Two windows really open. A headless machine needs `xvfb-run ./run.sh`. |

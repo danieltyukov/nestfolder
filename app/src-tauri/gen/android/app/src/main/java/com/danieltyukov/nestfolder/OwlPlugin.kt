@@ -1,4 +1,4 @@
-package com.owltransfer.app
+package com.danieltyukov.nestfolder
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -89,7 +89,7 @@ class OwlPlugin(private val activity: Activity) : Plugin(activity) {
   /**
    * Opens a file in the sync folder with whatever application handles it.
    *
-   * Another application cannot read /storage/emulated/0/OwlTransfer/... by
+   * Another application cannot read /storage/emulated/0/Nestfolder/... by
    * path, and handing it a file:// URI throws FileUriExposedException, so the
    * file goes out as a FileProvider content URI with read permission granted
    * for the life of the intent. The provider and the paths it may serve are in
@@ -110,7 +110,7 @@ class OwlPlugin(private val activity: Activity) : Plugin(activity) {
       // The path is outside every <paths> entry the provider declares, which
       // means the sync folder has been moved somewhere it cannot serve.
       Log.w(TAG, "cannot share $file through the file provider", e)
-      invoke.reject("that file is somewhere OwlTransfer cannot share from")
+      invoke.reject("that file is somewhere Nestfolder cannot share from")
       return
     }
 
@@ -208,7 +208,7 @@ class OwlPlugin(private val activity: Activity) : Plugin(activity) {
       activity.startActivity(target)
     } catch (e: ActivityNotFoundException) {
       // Some builds have no per app screen. The list of every app that can ask
-      // is the next best thing; the person finds OwlTransfer in it.
+      // is the next best thing; the person finds Nestfolder in it.
       Log.w(TAG, "no per app screen for all files access, opening the full list", e)
       try {
         activity.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
@@ -290,7 +290,7 @@ class OwlPlugin(private val activity: Activity) : Plugin(activity) {
   }
 
   private companion object {
-    const val TAG = "owl-transfer"
+    const val TAG = "nestfolder"
     const val ANY_TYPE = "*/*"
 
     /** The provider that names everything in shared storage. */

@@ -1,4 +1,4 @@
-# Owl Transfer rebuild: design
+# Nestfolder rebuild: design
 
 Date: 2026-09-20. Status: approved for implementation (autonomous run; the
 decisions below were made by the implementer and are recorded so they can be
@@ -260,14 +260,14 @@ commands. Nothing in the UI holds sync state of its own.
 ### Android specifics
 
 - `MANAGE_EXTERNAL_STORAGE`, so the sync folder can be
-  `/storage/emulated/0/OwlTransfer`, visible in every file manager. Until it
+  `/storage/emulated/0/Nestfolder`, visible in every file manager. Until it
   is granted the app shows one card explaining why and a button to the system
   screen; sync is paused. This permission is fine for a sideloaded app and is
   the same one every file manager and Syncthing hold.
 - A `MulticastLock` for discovery.
 - `ACTION_SEND` and `ACTION_SEND_MULTIPLE` intent filters for `*/*`, handled
   in `MainActivity`: the shared streams are copied into the sync folder, which
-  the engine then picks up. Share a photo to Owl Transfer and it is on the
+  the engine then picks up. Share a photo to Nestfolder and it is on the
   desktop.
 - Files picked in the app arrive as `content://` URIs; the fs plugin opens
   them and the Rust side streams them into the folder.
@@ -278,7 +278,7 @@ commands. Nothing in the UI holds sync state of its own.
   window is showing, window controls), the same shape as `to-hoot`'s.
 - Drag and drop onto the window imports files.
 - Single instance; a second launch focuses the first.
-- Default folder `~/OwlTransfer`, created on first run.
+- Default folder `~/Nestfolder`, created on first run.
 
 ## The interface
 
@@ -329,7 +329,7 @@ a solid pupil, which also read as two lenses, two devices), a single V brow
 across the top, and a small beak. It is deliberately not `to-hoot`'s heart
 brow; the two apps are siblings, not twins. The launcher and desktop icons
 are rendered from the same path by `scripts/render-icons.mjs`: amber ground,
-ink face. The wordmark is "Owl Transfer" in the sans.
+ink face. The wordmark is "Nestfolder" in the sans.
 
 ## Testing
 

@@ -1,5 +1,5 @@
 {
-  "name": "owl-transfer",
+  "name": "nestfolder",
   "private": true,
   "type": "module",
   "workspaces": ["app", "site"],

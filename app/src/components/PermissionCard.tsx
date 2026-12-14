@@ -30,7 +30,7 @@ export interface StorageAccess {
 /*
  * Android's all-files permission, which this app cannot sync without.
  *
- * The folder is /storage/emulated/0/OwlTransfer so that every file manager on
+ * The folder is /storage/emulated/0/Nestfolder so that every file manager on
  * the phone can see it, and reaching it from outside the app's own sandbox
  * needs MANAGE_EXTERNAL_STORAGE. The grant happens on a system screen, so the
  * app only ever learns the result, and it learns it by asking again.
@@ -119,7 +119,7 @@ export function PermissionCard({ permission, onOpenSettings }: PermissionCardPro
       </p>
       <p className="panel-note">
         {granted
-          ? 'OwlTransfer can read and write the sync folder.'
+          ? 'Nestfolder can read and write the sync folder.'
           : 'Android keeps the sync folder out of reach until you allow access to all files. Syncing is paused until then.'}
       </p>
       <div className="settings-row">

@@ -1,5 +1,5 @@
 [package]
-name = "owl-transfer"
+name = "nestfolder"
 description = "A folder that is the same on your computer and your phone"
 version.workspace = true
 edition.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish = false
 
 [lib]
-name = "owl_transfer_lib"
+name = "nestfolder_lib"
 crate-type = ["lib", "cdylib"]
 
 [build-dependencies]

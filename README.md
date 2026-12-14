@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="app/icon-source.svg" width="128" alt="The OwlTransfer icon: an owl's face with two ringed eyes under a V brow, ink on amber.">
+  <img src="app/icon-source.svg" width="128" alt="The Nestfolder icon: an owl's face with two ringed eyes under a V brow, ink on amber.">
 </p>
 
-<h1 align="center">OwlTransfer</h1>
+<h1 align="center">Nestfolder</h1>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/desktop-dark.webp">
-  <img src="docs/img/desktop-light.webp" alt="The OwlTransfer desktop app: a sidebar with the sync folder and two paired devices each showing a status dot, a file list in the middle with a sync badge beside every name and one file part way through, and a status strip along the bottom.">
+  <img src="docs/img/desktop-light.webp" alt="The Nestfolder desktop app: a sidebar with the sync folder and two paired devices each showing a status dot, a file list in the middle with a sync badge beside every name and one file part way through, and a status strip along the bottom.">
 </picture>
 
 A folder that is the same on your Linux or Windows desktop and your Android
@@ -15,12 +15,12 @@ over your own Wi-Fi, with no account and no server. Both devices keep a full
 copy, so either one works offline and they catch up when they next see each
 other.
 
-Project site: <https://danieltyukov.github.io/owl-transfer/>
+Project site: <https://danieltyukov.github.io/nestfolder/>
 
 ## What it is
 
-One ordinary directory per device: `~/OwlTransfer` on the desktop,
-`/storage/emulated/0/OwlTransfer` on the phone. Every file manager can see it,
+One ordinary directory per device: `~/Nestfolder` on the desktop,
+`/storage/emulated/0/Nestfolder` on the phone. Every file manager can see it,
 and you can add, rename and delete in it with whatever tool you already use.
 Open folder in the toolbar opens the directory you are looking at in that file
 manager, and Show in folder on any file opens the folder it lives in, so the
@@ -59,17 +59,17 @@ app going to the background Android suspends the connection, and the phone
 catches up the moment it is opened again. There is no foreground service in
 this release.
 
-<img src="docs/img/phone.webp" alt="The same folder on a phone: a header with the owl mark and the OwlTransfer wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it." width="300">
+<img src="docs/img/phone.webp" alt="The same folder on a phone: a header with the owl mark and the Nestfolder wordmark beside buttons for adding files and making a folder, a file list with a green sync badge and a size beside every name, a status strip along the bottom reading Up to date, and tabs for Files, Devices and Settings under it." width="300">
 
 ## Install
 
 Downloads are on the
-[releases page](https://github.com/danieltyukov/owl-transfer/releases/latest).
+[releases page](https://github.com/danieltyukov/nestfolder/releases/latest).
 
-**Android.** Needs Android 11 or newer. Download `owl-transfer.apk` and open
+**Android.** Needs Android 11 or newer. Download `nestfolder.apk` and open
 it. Android will ask you to allow installs from your browser, once. The first
 screen then carries a card asking for the All files access permission, which is
-what lets the sync folder live at `/storage/emulated/0/OwlTransfer` where every
+what lets the sync folder live at `/storage/emulated/0/Nestfolder` where every
 other app can see it. The card opens Android's own permission screen, sync
 stays paused until you grant it, and the app notices the grant by itself
 whichever screen you are on when you make it. Releases from this repository are
@@ -78,15 +78,15 @@ over the top only if it came from the same place. A fork that builds without
 the signing secrets gets an unsigned APK instead, and `SECURITY.md` says what
 that means.
 
-**Linux.** `owl-transfer_x86_64.AppImage` runs anywhere: `chmod +x` it and run
-it. `owl-transfer_amd64.deb` is there for Debian and Ubuntu, installed with
-`sudo apt install ./owl-transfer_amd64.deb`. Both are built on Ubuntu 22.04 so
+**Linux.** `nestfolder_x86_64.AppImage` runs anywhere: `chmod +x` it and run
+it. `nestfolder_amd64.deb` is there for Debian and Ubuntu, installed with
+`sudo apt install ./nestfolder_amd64.deb`. Both are built on Ubuntu 22.04 so
 they run on older systems as well as newer ones.
 
-**Windows.** `OwlTransfer_x64-setup.exe` installs for the current user with no
+**Windows.** `Nestfolder_x64-setup.exe` installs for the current user with no
 admin prompt and fetches the WebView2 runtime itself if the machine lacks it.
 The installer is not code-signed, so SmartScreen asks once: More info, then Run
-anyway. `OwlTransfer_x64.msi` is the same build for anyone who deploys with
+anyway. `Nestfolder_x64.msi` is the same build for anyone who deploys with
 MSI. The first launch listens on TCP 52734, which raises a Defender Firewall
 prompt: allow it on private networks. Declining it leaves the app running with
 neither discovery nor incoming connections, which looks like a network fault
@@ -136,8 +136,8 @@ already pay for.
 Requires Node 22, npm 10 or newer, and a Rust toolchain from rustup.
 
 ```
-git clone https://github.com/danieltyukov/owl-transfer.git
-cd owl-transfer
+git clone https://github.com/danieltyukov/nestfolder.git
+cd nestfolder
 npm ci
 npm run typecheck
 npm test

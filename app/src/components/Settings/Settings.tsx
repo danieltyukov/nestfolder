@@ -17,7 +17,7 @@ export interface SettingsProps {
   storage: StorageAccess;
 }
 
-const REPOSITORY = 'https://github.com/danieltyukov/owl-transfer';
+const REPOSITORY = 'https://github.com/danieltyukov/nestfolder';
 
 const THEMES: ReadonlyArray<readonly [Theme, string]> = [
   ['system', 'System'],
@@ -138,7 +138,7 @@ export function Settings({ backend, state, theme, onTheme, onError, storage }: S
               About
             </p>
             <p className="panel-note">
-              OwlTransfer <span className="mono">{backend.version}</span>. One folder, two
+              Nestfolder <span className="mono">{backend.version}</span>. One folder, two
               devices, no account and no server.
             </p>
             <div className="settings-row">
@@ -150,7 +150,7 @@ export function Settings({ backend, state, theme, onTheme, onError, storage }: S
                 }}
               >
                 <ExternalGlyph />
-                OwlTransfer is open source
+                Nestfolder is open source
               </button>
             </div>
           </section>

@@ -9,7 +9,7 @@
          takes the lock; this is permission to take it. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
 
-    <!-- The sync folder is /storage/emulated/0/OwlTransfer, in shared storage,
+    <!-- The sync folder is /storage/emulated/0/Nestfolder, in shared storage,
          so that every file manager and gallery on the phone can see what was
          synced. Reaching it needs all files access, the same permission every
          file manager and Syncthing hold. No runtime dialog grants it: the
@@ -41,7 +41,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
-        android:theme="@style/Theme.owl_transfer"
+        android:theme="@style/Theme.nestfolder"
         android:usesCleartextTraffic="${usesCleartextTraffic}"
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
@@ -59,7 +59,7 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
 
-            <!-- Share a photo, a document, anything, to OwlTransfer and it is
+            <!-- Share a photo, a document, anything, to Nestfolder and it is
                  copied into the sync folder and is on the desktop a moment
                  later. The activity is singleTask, so a share while the app is
                  already open arrives at onNewIntent rather than onCreate. -->

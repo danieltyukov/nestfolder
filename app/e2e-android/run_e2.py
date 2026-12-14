@@ -224,7 +224,7 @@ def run(desktop: Instance, phone: Phone) -> None:
         phone.attach()
 
     with Step("an edit on the phone reaches the desktop") as step:
-        phone.shell("echo 'edited on the phone' > /sdcard/OwlTransfer/from-desktop.bin")
+        phone.shell("echo 'edited on the phone' > /sdcard/Nestfolder/from-desktop.bin")
         _, waited = wait_until(
             lambda: (desktop.folder / "from-desktop.bin").read_bytes()
             == b"edited on the phone\n",

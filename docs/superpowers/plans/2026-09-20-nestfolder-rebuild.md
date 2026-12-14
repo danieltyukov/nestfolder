@@ -1,4 +1,4 @@
-# Owl Transfer rebuild: implementation plan
+# Nestfolder rebuild: implementation plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Rust 1.94 (tokio, rustls+ring, rcgen, notify, blake3, serde), Tauri 2.11 (+ plugins dialog, fs, opener, single-instance), React 19, Vite 7, Vitest, TypeScript 5.7, Kotlin for three Android hooks.
 
-**Spec:** `docs/superpowers/specs/2026-09-20-owl-transfer-rebuild-design.md`
+**Spec:** `docs/superpowers/specs/2026-09-20-nestfolder-rebuild-design.md`
 
 ## Global constraints
 
@@ -16,8 +16,8 @@
 - Commit messages: conventional commits scoped by package (`feat(core):`, `feat(ui):`, `feat(app):`, `docs:`, `ci:`). No AI attribution or session trailers.
 - Author: global git identity (`danieltyukov`, `60662998+danieltyukov@users.noreply.github.com`).
 - Ports: TCP 52734, UDP beacon 52735. Protocol version 1.
-- Android: `minSdk 30`, `targetSdk 35`, package `com.owltransfer.app`.
-- Product name "Owl Transfer", binary `owl-transfer`, identifier `com.owltransfer.app`, version `0.1.0` everywhere.
+- Android: `minSdk 30`, `targetSdk 35`, package `com.danieltyukov.nestfolder`.
+- Product name "Nestfolder", binary `nestfolder`, identifier `com.danieltyukov.nestfolder`, version `0.1.0` everywhere.
 - Every colour token has a definition on bare `:root`.
 - Rust edition 2021, `cargo clippy -- -D warnings` clean, `cargo fmt` clean.
 - The Flutter tree is removed in Task 0; nothing from it is kept.
@@ -225,7 +225,7 @@ Tauri command names are the snake_case of the Backend method names
 - [ ] `git rm -r lib android linux test pubspec.yaml pubspec.lock analysis_options.yaml .metadata`
 - [ ] Write `.gitignore`: `node_modules/`, `dist/`, `target/`, `app/src-tauri/gen/android/app/build/`, `app/src-tauri/gen/android/.gradle/`, `app/src-tauri/gen/android/build/`, `app/src-tauri/gen/android/app/.cxx/`, `app/src-tauri/gen/android/local.properties`, `*.jks`, `*.keystore`, `keystore.properties`, `.DS_Store`, `*.log`, `.idea/`, `/site/dist/`, `/app/dist/`, `.vite/`, `tsconfig.tsbuildinfo`.
 - [ ] Root `Cargo.toml`: `[workspace] members = ["crates/core", "app/src-tauri"] resolver = "2"`, plus `[profile.release] codegen-units = 1, lto = true, opt-level = "s", panic = "abort", strip = true`.
-- [ ] Root `package.json`: `{ "name": "owl-transfer", "private": true, "type": "module", "workspaces": ["app", "site"], "scripts": { "build": "npm run build -w app", "test": "vitest run", "typecheck": "tsc -b --pretty false", "dev": "npm run dev -w app" }, "devDependencies": { "typescript": "^5.7.0", "vitest": "^3.2.0", "@types/node": "^22.0.0" } }`; root `tsconfig.json` with references to `app`; `vitest.config.ts` with a project for `app`.
+- [ ] Root `package.json`: `{ "name": "nestfolder", "private": true, "type": "module", "workspaces": ["app", "site"], "scripts": { "build": "npm run build -w app", "test": "vitest run", "typecheck": "tsc -b --pretty false", "dev": "npm run dev -w app" }, "devDependencies": { "typescript": "^5.7.0", "vitest": "^3.2.0", "@types/node": "^22.0.0" } }`; root `tsconfig.json` with references to `app`; `vitest.config.ts` with a project for `app`.
 - [ ] `.editorconfig` (2 spaces, LF, utf-8; 4 spaces for `*.rs`, `*.kt`).
 - [ ] Commit: `chore: remove the Flutter prototype and lay out the workspace`.
 
@@ -263,7 +263,7 @@ pub fn pairing_code(nonce: &[u8; 16], acceptor_fp: &str, requester_fp: &str) -> 
 - [ ] Test `identity::tests::fingerprint_matches_sha256`: `fingerprint(b"abc")` equals the known SHA-256 of "abc".
 - [ ] Test `peers::tests::upsert_persists_and_reloads`, `remove_returns_whether_it_existed`.
 - [ ] Test `pairing::tests::code_is_six_digits_with_a_space` and `code_differs_when_roles_swap` (swap acceptor/requester, expect a different code with overwhelming probability, assert not equal for a fixed nonce with known vectors: compute once, hardcode the expected string in the test).
-- [ ] Implement. `rcgen::generate_simple_self_signed(vec!["owl-transfer".into()])` with `PKCS_ED25519`.
+- [ ] Implement. `rcgen::generate_simple_self_signed(vec!["nestfolder".into()])` with `PKCS_ED25519`.
 - [ ] `cargo test -p owl-core` green; commit `feat(core): identity, peer store and pairing code`.
 
 ### Task A2: index, version vectors, ignore rules, path rules
@@ -501,7 +501,7 @@ Behaviour: top: `PairingCard` when `pendingPairing` is set: incoming: "{name} wa
 
 **Files:** `app/src/components/Settings/Settings.tsx/.css`, `app/src/components/PermissionCard.tsx`
 
-Settings: cards: Device (name input, saved on blur/Enter), Folder (path in mono, Change via `pickFolder` then `setFolder`, Open on desktop via `revealFolder`), Appearance (three segmented buttons: System, Light, Dark), Storage access (Android only: state from `allFilesPermission()`, button `openAllFilesSettings()`; re-check on window focus), About (version, "Owl Transfer is open source" link to the repository via `openUrl`).
+Settings: cards: Device (name input, saved on blur/Enter), Folder (path in mono, Change via `pickFolder` then `setFolder`, Open on desktop via `revealFolder`), Appearance (three segmented buttons: System, Light, Dark), Storage access (Android only: state from `allFilesPermission()`, button `openAllFilesSettings()`; re-check on window focus), About (version, "Nestfolder is open source" link to the repository via `openUrl`).
 
 - [ ] `Settings.test.tsx`: name change calls `setDeviceName`; theme buttons set `data-theme`; permission card appears only when `platform === 'android'`.
 - [ ] Phone layout check in jsdom is not meaningful; instead a Playwright smoke (`app/e2e/smoke.spec.ts`) against `vite preview` with the mock backend at 390x844 and 1280x800: screenshot both, assert the tab bar is visible only on the narrow one. Config in `app/playwright.config.ts`.
@@ -531,7 +531,7 @@ Settings: cards: Device (name input, saved on blur/Enter), Folder (path in mono,
 
 **Files:** `site/index.html`, `site/style.css`, `site/theme.js`, `site/vite.config.ts`, `site/package.json`, `docs/img/desktop-light.webp`, `docs/img/desktop-dark.webp`, `docs/img/phone.webp`, `docs/img/phone-dark.webp` (screenshots taken in E1/E2; the site is written first with the four `<img>` slots and alt text, and the files are added when captured).
 
-Content: the mark and wordmark; lede "A folder that is the same on your computer and your phone. Drop a file in on one and it is on the other within a second, over your own Wi-Fi, with no account and no server."; three download buttons (`releases/latest/download/owl-transfer.apk`, `owl-transfer_x86_64.AppImage`, `OwlTransfer_x64-setup.exe`); a note on the deb and msi; the screenshot figure; three short sections: How it works (LAN, TLS, both keep a copy), Pairing (the six-digit code), What it costs (nothing; no service); footer with the repository link and MIT. Imports `../app/src/tokens.css` like to-hoot's site does.
+Content: the mark and wordmark; lede "A folder that is the same on your computer and your phone. Drop a file in on one and it is on the other within a second, over your own Wi-Fi, with no account and no server."; three download buttons (`releases/latest/download/nestfolder.apk`, `nestfolder_x86_64.AppImage`, `Nestfolder_x64-setup.exe`); a note on the deb and msi; the screenshot figure; three short sections: How it works (LAN, TLS, both keep a copy), Pairing (the six-digit code), What it costs (nothing; no service); footer with the repository link and MIT. Imports `../app/src/tokens.css` like to-hoot's site does.
 
 - [ ] `npm run build -w site` succeeds. Commit `docs: project site`.
 
@@ -553,7 +553,7 @@ SECURITY: Reporting (GitHub private vulnerability reporting), Where the keys liv
 
 ci.yml jobs: `rust` (ubuntu-latest: `cargo fmt --check`, `cargo clippy -p owl-core --all-targets -- -D warnings`, `cargo test -p owl-core`, `rustup target add x86_64-pc-windows-gnu` + `cargo check -p owl-core --target x86_64-pc-windows-gnu`), `web` (node 22: `npm ci`, `npm run typecheck`, `npm test`, `npm run build -w app`, Playwright smoke), `site` (build).
 
-release.yml on `v*`: `desktop` (ubuntu-22.04, WebKitGTK deps, `npm ci`, `npx tauri build --bundles deb,appimage` in `app`), `windows` (windows-latest, `npx tauri build --bundles nsis,msi`), `android` (ubuntu-latest, setup-java 21, NDK via `android-actions/setup-android` + `sdkmanager "ndk;27.1.12297006"`, rust targets `aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android`, `npx tauri android build --apk --target aarch64 --target x86_64`; signing from the four secrets as in to-hoot with an unsigned fallback via `apksigner`/`zipalign` skipped), `release` (gh release create with the five assets under stable names: `owl-transfer.apk`, `owl-transfer_amd64.deb`, `owl-transfer_x86_64.AppImage`, `OwlTransfer_x64-setup.exe`, `OwlTransfer_x64.msi`).
+release.yml on `v*`: `desktop` (ubuntu-22.04, WebKitGTK deps, `npm ci`, `npx tauri build --bundles deb,appimage` in `app`), `windows` (windows-latest, `npx tauri build --bundles nsis,msi`), `android` (ubuntu-latest, setup-java 21, NDK via `android-actions/setup-android` + `sdkmanager "ndk;27.1.12297006"`, rust targets `aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android`, `npx tauri android build --apk --target aarch64 --target x86_64`; signing from the four secrets as in to-hoot with an unsigned fallback via `apksigner`/`zipalign` skipped), `release` (gh release create with the five assets under stable names: `nestfolder.apk`, `nestfolder_amd64.deb`, `nestfolder_x86_64.AppImage`, `Nestfolder_x64-setup.exe`, `Nestfolder_x64.msi`).
 
 pages.yml: builds `site/` on push to `master` (this repository's default branch) with the same paths filter idea.
 
@@ -565,17 +565,17 @@ pages.yml: builds `site/` on push to `master` (this repository's default branch)
 
 ### Task D1: scaffold (can start immediately)
 
-**Files:** `app/src-tauri/Cargo.toml`, `app/src-tauri/build.rs`, `app/src-tauri/tauri.conf.json`, `app/src-tauri/tauri.windows.conf.json`, `app/src-tauri/capabilities/default.json`, `app/src-tauri/src/lib.rs`, `app/src-tauri/src/main.rs`, `app/src-tauri/owl-transfer.desktop`, `app/src-tauri/gen/android/**` (from `npx tauri android init`), Android edits below.
+**Files:** `app/src-tauri/Cargo.toml`, `app/src-tauri/build.rs`, `app/src-tauri/tauri.conf.json`, `app/src-tauri/tauri.windows.conf.json`, `app/src-tauri/capabilities/default.json`, `app/src-tauri/src/lib.rs`, `app/src-tauri/src/main.rs`, `app/src-tauri/nestfolder.desktop`, `app/src-tauri/gen/android/**` (from `npx tauri android init`), Android edits below.
 
-`Cargo.toml`: package `owl-transfer`, lib `owl_transfer_lib` with `crate-type = ["lib", "cdylib", "staticlib"]`, deps `tauri = { version = "2", features = [] }`, `tauri-plugin-dialog`, `tauri-plugin-fs`, `tauri-plugin-opener`, `tauri-plugin-single-instance` (desktop only, `[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]`), `owl-core = { path = "../../crates/core" }`, `tokio`, `serde`, `serde_json`, `anyhow`, `tracing`, `tracing-subscriber`; Android: `tracing-android` or `android_logger` for logcat.
+`Cargo.toml`: package `nestfolder`, lib `nestfolder_lib` with `crate-type = ["lib", "cdylib", "staticlib"]`, deps `tauri = { version = "2", features = [] }`, `tauri-plugin-dialog`, `tauri-plugin-fs`, `tauri-plugin-opener`, `tauri-plugin-single-instance` (desktop only, `[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]`), `owl-core = { path = "../../crates/core" }`, `tokio`, `serde`, `serde_json`, `anyhow`, `tracing`, `tracing-subscriber`; Android: `tracing-android` or `android_logger` for logcat.
 
-`tauri.conf.json`: `productName: "Owl Transfer"`, `version: "0.1.0"`, `identifier: "com.owltransfer.app"`, `mainBinaryName: "owl-transfer"`, `build: { beforeDevCommand: "npm run dev", beforeBuildCommand: "npm run build", devUrl: "http://localhost:1420", frontendDist: "../dist" }`, window `label main, title "Owl Transfer", 1100x720, min 720x480, decorations false, center`, CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost`, bundle targets `deb, appimage`, icons, `linux.deb.desktopTemplate`. `tauri.windows.conf.json`: `productName: "OwlTransfer"`, bundle targets `nsis, msi`, nsis `installMode: currentUser`, webview install mode `downloadBootstrapper`.
+`tauri.conf.json`: `productName: "Nestfolder"`, `version: "0.1.0"`, `identifier: "com.danieltyukov.nestfolder"`, `mainBinaryName: "nestfolder"`, `build: { beforeDevCommand: "npm run dev", beforeBuildCommand: "npm run build", devUrl: "http://localhost:1420", frontendDist: "../dist" }`, window `label main, title "Nestfolder", 1100x720, min 720x480, decorations false, center`, CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost`, bundle targets `deb, appimage`, icons, `linux.deb.desktopTemplate`. `tauri.windows.conf.json`: `productName: "Nestfolder"`, bundle targets `nsis, msi`, nsis `installMode: currentUser`, webview install mode `downloadBootstrapper`.
 
 `capabilities/default.json`: `core:default`, `core:window:allow-start-dragging`, `core:window:allow-minimize`, `core:window:allow-toggle-maximize`, `core:window:allow-close`, `dialog:default`, `fs:default`, `opener:default`, plus `fs:allow-read-file` scoped to `$HOME/**` on desktop and `content://**` handled by the plugin's Android support.
 
-Android (in `gen/android/app/src/main`): `AndroidManifest.xml` adds `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`, `MANAGE_EXTERNAL_STORAGE` (no legacy storage permissions: minSdk is 30, where `MANAGE_EXTERNAL_STORAGE` alone covers shared storage), `android:allowBackup="false"` so the private key never leaves the device, `usesCleartextTraffic` not needed (TLS), and the `ACTION_SEND` / `ACTION_SEND_MULTIPLE` intent filters (`*/*`) on the main activity; `MainActivity.kt` acquires the `MulticastLock` in `onCreate`, handles the share intent in `onCreate` and `onNewIntent` by copying every `EXTRA_STREAM` URI into `<folder>/<display name>` (folder read from `filesDir/settings.json` field `folder`, default `/storage/emulated/0/OwlTransfer`; copy to a `.owl-tmp-` name then rename), and exposes two JNI-free helpers via a tiny Tauri mobile plugin `app/src-tauri/src/android.rs` + `gen/android/.../OwlPlugin.kt` with commands `allFilesPermission` and `openAllFilesSettings` (the plugin is registered with `tauri::plugin::Builder::new("owl").setup(|app, api| api.register_android_plugin("com.owltransfer.app", "OwlPlugin"))`).
+Android (in `gen/android/app/src/main`): `AndroidManifest.xml` adds `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`, `MANAGE_EXTERNAL_STORAGE` (no legacy storage permissions: minSdk is 30, where `MANAGE_EXTERNAL_STORAGE` alone covers shared storage), `android:allowBackup="false"` so the private key never leaves the device, `usesCleartextTraffic` not needed (TLS), and the `ACTION_SEND` / `ACTION_SEND_MULTIPLE` intent filters (`*/*`) on the main activity; `MainActivity.kt` acquires the `MulticastLock` in `onCreate`, handles the share intent in `onCreate` and `onNewIntent` by copying every `EXTRA_STREAM` URI into `<folder>/<display name>` (folder read from `filesDir/settings.json` field `folder`, default `/storage/emulated/0/Nestfolder`; copy to a `.owl-tmp-` name then rename), and exposes two JNI-free helpers via a tiny Tauri mobile plugin `app/src-tauri/src/android.rs` + `gen/android/.../OwlPlugin.kt` with commands `allFilesPermission` and `openAllFilesSettings` (the plugin is registered with `tauri::plugin::Builder::new("owl").setup(|app, api| api.register_android_plugin("com.danieltyukov.nestfolder", "OwlPlugin"))`).
 
-Desktop `lib.rs::run()`: `tauri::Builder::default()` with the plugins, single instance focusing the main window, `setup` starting the engine on the app's async runtime (`tauri::async_runtime::spawn`) with `data_dir = app.path().app_data_dir()`, folder from `settings.json` (`{ folder, device_name }` in the data dir, default `home/OwlTransfer` or `/storage/emulated/0/OwlTransfer`), `kind` by `cfg!(target_os = "android")`, `poll_watch` on Android, `paused` on Android when the permission is missing; a task forwards `subscribe()` changes to `app.emit("state", ..)` and `dir_events()` to `app.emit("dir-changed", ..)`. The engine is stored in `app.manage(EngineHandle(Arc<OnceCell<Engine>>))`.
+Desktop `lib.rs::run()`: `tauri::Builder::default()` with the plugins, single instance focusing the main window, `setup` starting the engine on the app's async runtime (`tauri::async_runtime::spawn`) with `data_dir = app.path().app_data_dir()`, folder from `settings.json` (`{ folder, device_name }` in the data dir, default `home/Nestfolder` or `/storage/emulated/0/Nestfolder`), `kind` by `cfg!(target_os = "android")`, `poll_watch` on Android, `paused` on Android when the permission is missing; a task forwards `subscribe()` changes to `app.emit("state", ..)` and `dir_events()` to `app.emit("dir-changed", ..)`. The engine is stored in `app.manage(EngineHandle(Arc<OnceCell<Engine>>))`.
 
 - [ ] `npx tauri dev` opens a window showing the mock-backed UI (Tauri adapter lands in D2). `npx tauri android init` generates `gen/android`; `npx tauri android build --debug --target x86_64` produces an APK. Commit `feat(app): tauri scaffold for desktop and android`.
 
@@ -587,12 +587,12 @@ Commands as listed in the contract; each takes `State<'_, EngineHandle>`, awaits
 
 `tauri.ts`: implements `Backend` with `invoke` and `listen`, `window` via `getCurrentWindow()` on desktop (null on Android), `onDrop` via `getCurrentWebview().onDragDropEvent` filtering `type === 'drop'`, `platform` from `import.meta.env.TAURI_ENV_PLATFORM` (`'android'` when it is `android`, else `'desktop'`), `version` from `getVersion()`.
 
-- [ ] Manual check: `npx tauri dev`, the Files pane lists `~/OwlTransfer`, adding a file via the dialog shows it, dropping a file shows it. Commit `feat(app): commands and the tauri backend`.
+- [ ] Manual check: `npx tauri dev`, the Files pane lists `~/Nestfolder`, adding a file via the dialog shows it, dropping a file shows it. Commit `feat(app): commands and the tauri backend`.
 
 ### Task D3: Android build and hooks (after D2)
 
-- [ ] `npx tauri android build --debug --target x86_64` installs on the running emulator via `adb install -r`; the app opens, shows the permission card, `adb shell appops set com.owltransfer.app MANAGE_EXTERNAL_STORAGE allow` (or tapping through the system screen) unpauses; the folder `/sdcard/OwlTransfer` exists.
-- [ ] Share a photo from the emulator's gallery to Owl Transfer; it appears in the list.
+- [ ] `npx tauri android build --debug --target x86_64` installs on the running emulator via `adb install -r`; the app opens, shows the permission card, `adb shell appops set com.danieltyukov.nestfolder MANAGE_EXTERNAL_STORAGE allow` (or tapping through the system screen) unpauses; the folder `/sdcard/Nestfolder` exists.
+- [ ] Share a photo from the emulator's gallery to Nestfolder; it appears in the list.
 - [ ] Commit any fixes: `fix(app): android storage and share sheet`.
 
 ---
@@ -609,7 +609,7 @@ Emulator on `tohoot_api34` or a new `owl_api34` AVD. In the app on the phone: De
 
 ### Task E3: release readiness
 
-- [ ] `gh repo edit --description "A folder that is the same on your computer and your phone, synced over your own Wi-Fi in under a second. Linux, Windows and Android." --homepage https://danieltyukov.github.io/owl-transfer/`.
+- [ ] `gh repo edit --description "A folder that is the same on your computer and your phone, synced over your own Wi-Fi in under a second. Linux, Windows and Android." --homepage https://danieltyukov.github.io/nestfolder/`.
 - [ ] Push `master`; watch CI; fix until green.
-- [ ] Enable Pages via Actions (`gh api -X POST repos/danieltyukov/owl-transfer/pages -f build_type=workflow`).
+- [ ] Enable Pages via Actions (`gh api -X POST repos/danieltyukov/nestfolder/pages -f build_type=workflow`).
 - [ ] Tag `v0.1.0` after CI is green so the release workflow produces the artifacts the README and site link to. Watch it; fix and re-tag (`v0.1.1`) if a platform job fails.

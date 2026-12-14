@@ -1108,7 +1108,7 @@ async fn paused_start_touches_nothing_and_syncs_after_resume() {
     // Point the folder somewhere valid and resume: the folder is created,
     // watched and scanned, and sync proceeds both ways.
     let real = tempfile::tempdir().unwrap();
-    let folder = real.path().join("OwlTransfer");
+    let folder = real.path().join("Nestfolder");
     alpha.set_folder(folder.clone()).await.unwrap();
     alpha.set_paused(false).await;
     assert!(!alpha.state().paused, "{:?}", alpha.state().errors);

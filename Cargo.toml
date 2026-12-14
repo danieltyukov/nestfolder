@@ -7,7 +7,7 @@ version = "0.1.4"
 edition = "2021"
 rust-version = "1.85"
 license = "MIT"
-repository = "https://github.com/danieltyukov/owl-transfer"
+repository = "https://github.com/danieltyukov/nestfolder"
 
 [profile.release]
 codegen-units = 1

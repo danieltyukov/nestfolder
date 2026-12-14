@@ -3,7 +3,7 @@
 ## Reporting
 
 Use GitHub's private vulnerability reporting: the Security tab of
-<https://github.com/danieltyukov/owl-transfer>, then "Report a vulnerability".
+<https://github.com/danieltyukov/nestfolder>, then "Report a vulnerability".
 That opens a private thread visible only to the maintainers, which is the right
 place for anything you would not want in a public issue.
 
@@ -27,8 +27,8 @@ There is one secret in this app, and it never leaves the device that made it.
 | The certificate it belongs to | The same file | Its SHA-256 is the device id, which is what peers pin |
 | The list of trusted fingerprints | `peers.json` in the data directory | Deciding which certificates are allowed to connect |
 
-The data directory is `~/.local/share/com.owltransfer.app/` on Linux,
-`%APPDATA%\com.owltransfer.app\` on Windows, and the app's private files
+The data directory is `~/.local/share/com.danieltyukov.nestfolder/` on Linux,
+`%APPDATA%\com.danieltyukov.nestfolder\` on Windows, and the app's private files
 directory on Android.
 
 There is no account, no token, no password and no telemetry. Nothing is
@@ -110,7 +110,7 @@ The manifest declares five, and each one is doing something specific:
 | `INTERNET` | Opening and accepting TCP connections on the local network. Android requires it for any socket, local or not |
 | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Knowing which interfaces exist, to send the discovery beacon to the right broadcast addresses |
 | `CHANGE_WIFI_MULTICAST_STATE` | Taking a `MulticastLock`. Without it the Wi-Fi driver drops incoming broadcasts and the phone never sees another device |
-| `MANAGE_EXTERNAL_STORAGE` | Reading and writing the sync folder at `/storage/emulated/0/OwlTransfer`, where every file manager can see it |
+| `MANAGE_EXTERNAL_STORAGE` | Reading and writing the sync folder at `/storage/emulated/0/Nestfolder`, where every file manager can see it |
 
 There are no legacy storage permissions in that list. The app requires Android
 11, API 30, or newer, which is the release that introduced the permission above

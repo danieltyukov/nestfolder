@@ -2280,6 +2280,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "nestfolder"
+version = "0.1.4"
+dependencies = [
+ "android_logger",
+ "anyhow",
+ "log",
+ "owl-core",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-opener",
+ "tauri-plugin-single-instance",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "new_debug_unreachable"
 version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2615,27 +2636,6 @@ dependencies = [
  "tracing-subscriber",
  "unicode-normalization",
  "walkdir",
-]
-
-[[package]]
-name = "owl-transfer"
-version = "0.1.4"
-dependencies = [
- "android_logger",
- "anyhow",
- "log",
- "owl-core",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-opener",
- "tauri-plugin-single-instance",
- "tokio",
- "tracing",
- "tracing-subscriber",
 ]
 
 [[package]]

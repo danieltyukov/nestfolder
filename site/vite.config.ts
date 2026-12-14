@@ -16,7 +16,7 @@ import { defineConfig } from 'vite';
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
 export default defineConfig({
-  // Relative, not '/owl-transfer/'. Every asset URL is then correct wherever
+  // Relative, not '/nestfolder/'. Every asset URL is then correct wherever
   // the page is served from: a project Pages path, a user Pages root, or a
   // local `vite preview`. The page has no routing, so there is nothing else a
   // base path would be doing.

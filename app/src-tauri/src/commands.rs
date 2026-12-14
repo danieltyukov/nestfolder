@@ -20,7 +20,7 @@ use crate::settings::Settings;
 type Answer<T> = Result<T, String>;
 
 /// `{e:#}` rather than `to_string`, so the context the engine attached ("
-/// creating /home/you/OwlTransfer: permission denied") arrives with it.
+/// creating /home/you/Nestfolder: permission denied") arrives with it.
 fn failed(error: anyhow::Error) -> String {
     format!("{error:#}")
 }

@@ -59,5 +59,5 @@ cannot be driven this way, and the run uses the command behind it instead.
 
 The run finishes by removing the sync folder and the pushed picture, deleting
 the MediaStore row for it, uninstalling the app and putting the appops entry
-back to `default`. Everything it did is in `/sdcard/OwlTransfer`, in
+back to `default`. Everything it did is in `/sdcard/Nestfolder`, in
 `/sdcard/Pictures/kestrel.png` and in the app's own data.

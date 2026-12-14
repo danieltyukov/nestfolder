@@ -21,7 +21,7 @@ const phone = (seed: MockSeed = {}): MockBackend =>
     entries: [],
     ...seed,
     state: {
-      folder: '/storage/emulated/0/OwlTransfer',
+      folder: '/storage/emulated/0/Nestfolder',
       paused: true,
       peers: [],
       nearby: [],
@@ -47,7 +47,7 @@ describe('a phone waiting for storage access', () => {
     render(<App backend={phone()} />);
 
     // The Files pane, which is what a fresh install opens on.
-    expect(await screen.findByRole('heading', { name: 'OwlTransfer' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Nestfolder' })).toBeInTheDocument();
 
     const card = await storageCard();
     expect(card).toHaveTextContent('Syncing is paused until then.');
@@ -195,7 +195,7 @@ describe('a phone waiting for storage access', () => {
   it('puts no storage card on a screen that is not waiting for one', async () => {
     // A desktop, where the permission does not apply and nothing is paused.
     render(<App backend={createMockBackend({ platform: 'desktop' })} />);
-    await screen.findByRole('heading', { name: 'OwlTransfer' });
+    await screen.findByRole('heading', { name: 'Nestfolder' });
 
     expect(screen.queryByRole('region', { name: 'Storage access' })).toBeNull();
     expect(await screen.findByRole('status')).not.toHaveTextContent('paused');

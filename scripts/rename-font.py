@@ -80,7 +80,7 @@ def rename(path: str, family: str, original: str) -> None:
             # family, full name, typographic family, compatible full, WWS family
             name.setName(family, nid, *where)
         elif nid == 3:  # unique identifier
-            name.setName(f"{family};owl-transfer", nid, *where)
+            name.setName(f"{family};nestfolder", nid, *where)
         elif nid == 6:  # PostScript name
             name.setName(f"{compact}-Regular", nid, *where)
         elif nid == 25:  # variations PostScript name prefix

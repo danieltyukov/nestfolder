@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 # The product name as a person reads it. The package, the binary and the icon
-# files stay owl-transfer so an installed copy upgrades in place.
-Name=OwlTransfer
+# files stay nestfolder so an installed copy upgrades in place.
+Name=Nestfolder
 {{#if comment}}
 Comment={{comment}}
 {{/if}}
@@ -16,7 +16,7 @@ StartupNotify=true
 # after the product, not the binary, so the class has to be spelled out here.
 # Without it the dock shows the running window under a blank icon beside the
 # pinned owl. A test in lib.rs keeps this equal to mainBinaryName.
-StartupWMClass=owl-transfer
+StartupWMClass=nestfolder
 {{#if mime_type}}
 MimeType={{mime_type}}
 {{/if}}

@@ -22,7 +22,7 @@ if ! adb devices | grep -q "^$serial[[:space:]]*device$"; then
   exit 1
 fi
 
-if [ ! -x "${OWL_BINARY:-$repo/target/debug/owl-transfer}" ]; then
+if [ ! -x "${OWL_BINARY:-$repo/target/debug/nestfolder}" ]; then
   echo "no desktop binary; build one with: cd $repo/app && npx tauri build --debug --no-bundle" >&2
   exit 1
 fi

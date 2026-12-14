@@ -1,4 +1,4 @@
-package com.owltransfer.app
+package com.danieltyukov.nestfolder
 
 import android.content.ContentResolver
 import android.content.Context
@@ -22,13 +22,13 @@ import java.util.concurrent.Executors
 import org.json.JSONException
 import org.json.JSONObject
 
-private const val TAG = "owl-transfer"
+private const val TAG = "nestfolder"
 
 /**
  * Where files land when nothing has written settings.json yet. The Rust side
  * uses the same default, so the two agree before anything has been saved.
  */
-private const val DEFAULT_FOLDER = "/storage/emulated/0/OwlTransfer"
+private const val DEFAULT_FOLDER = "/storage/emulated/0/Nestfolder"
 
 /** How many " (n)" suffixes to try before giving up on a colliding name. */
 private const val MAX_NAME_ATTEMPTS = 1000
@@ -125,7 +125,7 @@ class MainActivity : TauriActivity() {
       return
     }
     try {
-      multicastLock = wifi.createMulticastLock("owl-transfer-discovery").apply {
+      multicastLock = wifi.createMulticastLock("nestfolder-discovery").apply {
         // Not reference counted: this is taken once and released once, and a
         // counted lock released more often than it was taken throws.
         setReferenceCounted(false)

@@ -25,7 +25,7 @@ const shot = (page: Page, name: string): Promise<Buffer> =>
 test('the app opens on the folder and names what is in it', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'OwlTransfer', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nestfolder', level: 1 })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Photos/ })).toBeVisible();
   await expect(page.getByRole('status')).toContainText('Syncing 1 file');
 
@@ -113,7 +113,7 @@ test('the desktop chrome draws its own title bar and follows the window', async 
   await page.goto('/?frame');
 
   const bar = page.getByRole('banner');
-  await expect(bar).toContainText('OwlTransfer');
+  await expect(bar).toContainText('Nestfolder');
   await expect(bar).toContainText('Files');
 
   const controls = page.getByRole('group', { name: 'Window' });

@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "OwlTransfer",
+  "productName": "Nestfolder",
   "version": "0.1.4",
-  "identifier": "com.owltransfer.app",
-  "mainBinaryName": "owl-transfer",
+  "identifier": "com.danieltyukov.nestfolder",
+  "mainBinaryName": "nestfolder",
   "build": {
     "beforeDevCommand": "npm run dev",
     "beforeBuildCommand": "npm run build",
@@ -15,7 +15,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "OwlTransfer",
+        "title": "Nestfolder",
         "width": 1100,
         "height": 720,
         "minWidth": 720,
@@ -36,7 +36,7 @@
     "targets": ["deb", "appimage"],
     "category": "Utility",
     "shortDescription": "A folder that is the same on your computer and your phone",
-    "longDescription": "OwlTransfer keeps one folder identical on your desktop and your Android phone over your own Wi-Fi, with no account and no server. Both devices keep a full copy, so either works offline.",
+    "longDescription": "Nestfolder keeps one folder identical on your desktop and your Android phone over your own Wi-Fi, with no account and no server. Both devices keep a full copy, so either works offline.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -46,7 +46,7 @@
     ],
     "linux": {
       "deb": {
-        "desktopTemplate": "owl-transfer.desktop"
+        "desktopTemplate": "nestfolder.desktop"
       }
     },
     "android": {

@@ -22,7 +22,7 @@ describe('App', () => {
     expect(within(sidebar).getByRole('button', { name: /Pixel/ })).toBeInTheDocument();
 
     // The last crumb is the heading, and it is the sync folder's own name.
-    expect(await screen.findByRole('heading', { name: 'OwlTransfer' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Nestfolder' })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: /^kestrel\.png/ })).toBeInTheDocument();
   });
 
@@ -67,8 +67,8 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Photos' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^lighthouse\.jpg/ })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'OwlTransfer' }));
-    expect(await screen.findByRole('heading', { name: 'OwlTransfer' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Nestfolder' }));
+    expect(await screen.findByRole('heading', { name: 'Nestfolder' })).toBeInTheDocument();
   });
 
   it('keeps the folder it was showing when a pane is visited and left', async () => {

@@ -28,14 +28,14 @@ env:
   # The asset names the site and the README link to. They carry no version, so
   # `releases/latest/download/<name>` keeps working across releases; the version
   # is the release title and the tag.
-  APK_NAME: owl-transfer.apk
-  DEB_NAME: owl-transfer_amd64.deb
-  APPIMAGE_NAME: owl-transfer_x86_64.AppImage
+  APK_NAME: nestfolder.apk
+  DEB_NAME: nestfolder_amd64.deb
+  APPIMAGE_NAME: nestfolder_x86_64.AppImage
   # Windows. The NSIS installer is the one to hand out: it needs no admin
   # rights and fetches the WebView2 runtime itself if the machine lacks it.
   # The MSI is for anyone who deploys with one.
-  EXE_NAME: OwlTransfer_x64-setup.exe
-  MSI_NAME: OwlTransfer_x64.msi
+  EXE_NAME: Nestfolder_x64-setup.exe
+  MSI_NAME: Nestfolder_x64.msi
   # Cargo puts the bundles under the workspace target directory, which is at
   # the repository root because the workspace manifest is, not under
   # app/src-tauri.
@@ -158,7 +158,7 @@ jobs:
       - run: npm ci
 
       # tauri.windows.conf.json is merged on top of tauri.conf.json here, which
-      # is where the product becomes "OwlTransfer" for the installer and the
+      # is where the product becomes "Nestfolder" for the installer and the
       # Start menu, and where the bundle targets become nsis and msi.
       - name: Build the installers
         working-directory: app
@@ -296,14 +296,14 @@ jobs:
 
       # A fork with no secrets gets the unsigned APK and a warning, because a
       # fork that could not release at all would be a fork that cannot be
-      # tested. A release from here is different: owl-transfer.apk is the stable
+      # tested. A release from here is different: nestfolder.apk is the stable
       # name the site's primary button and the README both point at, and Android
       # refuses to install an APK with no signature at all, so publishing one
       # under that name would hand every visitor a file that cannot be opened.
       # This is the last point at which that is still catchable.
       - name: Collect the APK and say whether it is signed
         env:
-          UPSTREAM: danieltyukov/owl-transfer
+          UPSTREAM: danieltyukov/nestfolder
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -372,17 +372,17 @@ jobs:
           Built by `.github/workflows/release.yml` on GitHub-hosted runners, from
           the commit this tag points at. The build log is public.
 
-          - `owl-transfer.apk`, Android. Your browser asks once for permission to
+          - `nestfolder.apk`, Android. Your browser asks once for permission to
             install it. Its first screen shows a card asking for All files
             access, which is what lets the folder live at
-            `/storage/emulated/0/OwlTransfer`; sync starts once you grant it.
-          - `owl-transfer_x86_64.AppImage`, Linux. `chmod +x` and run it.
-          - `owl-transfer_amd64.deb`, Debian and Ubuntu:
-            `sudo apt install ./owl-transfer_amd64.deb`
-          - `OwlTransfer_x64-setup.exe`, Windows. Installs for the current user
+            `/storage/emulated/0/Nestfolder`; sync starts once you grant it.
+          - `nestfolder_x86_64.AppImage`, Linux. `chmod +x` and run it.
+          - `nestfolder_amd64.deb`, Debian and Ubuntu:
+            `sudo apt install ./nestfolder_amd64.deb`
+          - `Nestfolder_x64-setup.exe`, Windows. Installs for the current user
             with no admin prompt. The installer is not code-signed, so
             SmartScreen asks once: More info, then Run anyway.
-            `OwlTransfer_x64.msi` is the same build for anyone who deploys with
+            `Nestfolder_x64.msi` is the same build for anyone who deploys with
             MSI.
 
           The desktop builds are made on Ubuntu 22.04, so they run on older

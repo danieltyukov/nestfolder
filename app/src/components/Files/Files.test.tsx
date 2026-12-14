@@ -37,9 +37,9 @@ describe('sortEntries', () => {
 
 describe('folderName', () => {
   it('reads the last segment of either kind of path', () => {
-    expect(folderName('/home/you/OwlTransfer')).toBe('OwlTransfer');
-    expect(folderName('C:\\Users\\you\\OwlTransfer')).toBe('OwlTransfer');
-    expect(folderName('/storage/emulated/0/OwlTransfer/')).toBe('OwlTransfer');
+    expect(folderName('/home/you/Nestfolder')).toBe('Nestfolder');
+    expect(folderName('C:\\Users\\you\\Nestfolder')).toBe('Nestfolder');
+    expect(folderName('/storage/emulated/0/Nestfolder/')).toBe('Nestfolder');
   });
 });
 
@@ -500,7 +500,7 @@ describe('a long press on a touch screen', () => {
     // The browser makes a click out of the same touch. Without the guard it
     // lands on the row and walks into the folder behind the open menu.
     fireEvent.click(screen.getByRole('button', { name: /^Photos/ }));
-    expect(screen.getByRole('heading', { name: 'OwlTransfer' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Nestfolder' })).toBeInTheDocument();
     expect(screen.getByRole('menu', { name: 'Photos' })).toBeInTheDocument();
   });
 

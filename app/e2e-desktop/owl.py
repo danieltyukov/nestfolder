@@ -1,4 +1,4 @@
-"""Two OwlTransfer desktop instances, driven through WebDriver.
+"""Two Nestfolder desktop instances, driven through WebDriver.
 
 One `Instance` is one running copy of the app: its own data directory, its own
 sync folder, its own ports, its own `tauri-driver` and its own WebDriver
@@ -37,7 +37,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.remote.webelement import WebElement
 
 REPO = Path(__file__).resolve().parents[2]
-BINARY = Path(os.environ.get("OWL_BINARY", REPO / "target" / "debug" / "owl-transfer"))
+BINARY = Path(os.environ.get("OWL_BINARY", REPO / "target" / "debug" / "nestfolder"))
 TAURI_DRIVER = Path(os.environ.get("TAURI_DRIVER", Path.home() / ".cargo" / "bin" / "tauri-driver"))
 
 # How long each kind of wait is given. Generous on purpose: the point of a
@@ -251,7 +251,7 @@ class Instance:
         # A port already taken is the usual reason, and waiting out the whole
         # timeout for it hides the one line that says so.
         for message in state.get("errors", []):
-            if message.startswith("OwlTransfer could not start"):
+            if message.startswith("Nestfolder could not start"):
                 raise AssertionError(f"{self.tag}: {message}")
         return bool(state["device"]["id"]) and self.find(".app") is not None
 

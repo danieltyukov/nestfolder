@@ -33,7 +33,7 @@ val keystoreProperties = Properties().apply {
 
 android {
     compileSdk = 36
-    namespace = "com.owltransfer.app"
+    namespace = "com.danieltyukov.nestfolder"
     signingConfigs {
         if (keystoreProperties.containsKey("storeFile")) {
             create("release") {
@@ -48,7 +48,7 @@ android {
     }
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "com.owltransfer.app"
+        applicationId = "com.danieltyukov.nestfolder"
         // 30 because the sync folder lives in shared storage and the only
         // permission that reaches it there is MANAGE_EXTERNAL_STORAGE, which
         // arrived in Android 11. Below that the app would have to ask for

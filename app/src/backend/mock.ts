@@ -189,7 +189,7 @@ function defaultState(now: number): State {
       // card has to say which is which by showing both.
       addresses: ['192.168.1.20', '10.0.0.5'],
     },
-    folder: '/home/you/OwlTransfer',
+    folder: '/home/you/Nestfolder',
     paused: false,
     peers: [phone],
     nearby: [studio],

@@ -1,6 +1,6 @@
 //! The `owl` mobile plugin: the things only Kotlin can answer or do.
 //!
-//! The sync folder is `/storage/emulated/0/OwlTransfer`, in shared storage, so
+//! The sync folder is `/storage/emulated/0/Nestfolder`, in shared storage, so
 //! that every file manager and gallery on the phone can see what was synced.
 //! Reaching it needs `MANAGE_EXTERNAL_STORAGE`, which no runtime permission
 //! dialog grants: the user has to turn it on from a system settings screen. So
@@ -16,7 +16,7 @@ use tauri::{
 };
 
 /// The Java package `OwlPlugin.kt` is in.
-const PLUGIN_IDENTIFIER: &str = "com.owltransfer.app";
+const PLUGIN_IDENTIFIER: &str = "com.danieltyukov.nestfolder";
 
 #[derive(Deserialize)]
 struct PermissionResponse {

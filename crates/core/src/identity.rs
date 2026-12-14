@@ -14,7 +14,7 @@ use sha2::{Digest, Sha256};
 use crate::atomic::write_atomic;
 
 const DEVICE_FILE: &str = "device.json";
-const CERT_NAME: &str = "owl-transfer";
+const CERT_NAME: &str = "nestfolder";
 
 #[derive(Clone)]
 pub struct Identity {

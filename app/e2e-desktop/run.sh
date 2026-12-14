@@ -8,7 +8,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
-binary="${OWL_BINARY:-$repo/target/debug/owl-transfer}"
+binary="${OWL_BINARY:-$repo/target/debug/nestfolder}"
 driver="${TAURI_DRIVER:-$HOME/.cargo/bin/tauri-driver}"
 
 if [ ! -x "$binary" ]; then

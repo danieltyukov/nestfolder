@@ -1,5 +1,5 @@
 {
-  "name": "@owl-transfer/site",
+  "name": "@nestfolder/site",
   "private": true,
   "type": "module",
   "scripts": {

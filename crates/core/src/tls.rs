@@ -23,7 +23,7 @@ use crate::identity::Identity;
 pub type Trusted = Arc<dyn Fn(&str) -> bool + Send + Sync>;
 
 /// The name the client asks for; the verifier ignores it.
-pub const SERVER_NAME: &str = "owl-transfer";
+pub const SERVER_NAME: &str = "nestfolder";
 
 struct PinVerifier {
     trusted: Trusted,

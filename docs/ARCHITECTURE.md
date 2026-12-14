@@ -1,6 +1,6 @@
 # Architecture
 
-This describes what OwlTransfer sends over your network, what it writes to
+This describes what Nestfolder sends over your network, what it writes to
 disk, and how it decides which copy of a file is the right one. It exists
 because the app moves your files between your devices with no service in the
 middle: you should be able to check what it does before you trust a folder to
@@ -401,8 +401,8 @@ The app keeps its own state in one directory, which differs per platform:
 
 | Platform | Directory |
 | --- | --- |
-| Linux | `~/.local/share/com.owltransfer.app/` |
-| Windows | `%APPDATA%\com.owltransfer.app\` |
+| Linux | `~/.local/share/com.danieltyukov.nestfolder/` |
+| Windows | `%APPDATA%\com.danieltyukov.nestfolder\` |
 | Android | the app's private files directory |
 
 Four files live in it. `device.json` is the certificate and its private key. It is the device's
@@ -413,8 +413,8 @@ complete listing of the folder: every path, size and hash, including
 tombstones. `settings.json` holds the folder path and the device name.
 
 The sync folder itself is separate and is never inside the data directory. On
-the desktop it defaults to `~/OwlTransfer`. On Android it defaults to
-`/storage/emulated/0/OwlTransfer`, in shared storage rather than in the app's
+the desktop it defaults to `~/Nestfolder`. On Android it defaults to
+`/storage/emulated/0/Nestfolder`, in shared storage rather than in the app's
 private area, which is the point: the folder is meant to be visible to every
 file manager and gallery on the phone. That is what `MANAGE_EXTERNAL_STORAGE`
 buys, and it is the same permission a file manager or Syncthing holds.
